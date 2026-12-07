@@ -87,9 +87,9 @@ export default function Classes() {
                     </span>
                   </div>
                   <p className={styles.q}>“{L(q.q, q.qEn)}”</p>
-                  <ul className={styles.opts}>
+                  <ul className={`${styles.opts} opts-fx`}>
                     {q.opts.map((o, n) => (
-                      <li key={n} className={n === q.answer ? styles.right : ''}>
+                      <li key={n} className={n === q.answer ? `${styles.right} pulse-right` : ''}>
                         <span>{L(o, q.optsEn[n])}</span>
                         {n === q.answer && <b>{L('Correcta', 'Correct')}</b>}
                       </li>

@@ -18,8 +18,8 @@ export function PersonaCard({ persona }: { persona: Persona }) {
     <span className="tag tag--special">{L('Especial', 'Special')}</span>
   ) : null;
   return (
-    <Link to={`/p4r/calculadora/persona/${persona.id}`} className={styles.card}>
-      <SpoilerCover active={isSpoiler(persona)} className={styles.image} label={L('Spoiler · tocá para ver', 'Spoiler · tap to see')}>
+    <Link to={`/p4r/calculadora/persona/${persona.id}`} className={`${styles.card} pcard`}>
+      <SpoilerCover active={isSpoiler(persona)} className={`${styles.image} pcard-img`} label={L('Spoiler · tocá para ver', 'Spoiler · tap to see')}>
         <ImagePlaceholder className={`${styles.image} p4g-art`} src={personaImage(persona.id)} focus="50% 20%" label={personaImage(persona.id) ? personaName(persona) : L('Imagen de Persona', 'Persona image')} corner={arcana.numeral} badge={badge} />
       </SpoilerCover>
       <div className={styles.body}>

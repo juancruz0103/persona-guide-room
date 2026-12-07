@@ -23,10 +23,10 @@ export function PersonaCard({ persona }: { persona: Persona }) {
   ) : null;
 
   return (
-    <Link to={`/p5r/calculadora/persona/${persona.id}`} className={styles.card}>
-      <SpoilerCover active={isSpoilerStage(party?.stage)} className={styles.image}>
+    <Link to={`/p5r/calculadora/persona/${persona.id}`} className={`${styles.card} pcard`}>
+      <SpoilerCover active={isSpoilerStage(party?.stage)} className={`${styles.image}`}>
         <ImagePlaceholder
-          className={styles.image}
+          className={`${styles.image} pcard-img`}
           src={personaImage(persona.id, 'side')}
           focus={personaCardFocus(persona.id)}
           label={personaImage(persona.id, 'side') ? personaName(persona) : L('Imagen de Persona', 'Persona image')}

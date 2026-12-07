@@ -233,7 +233,7 @@ export default function PersonaProfile() {
                 <div key={k} className={styles.statRow}>
                   <span className={styles.statKey}>{label}</span>
                   <span className={styles.statTrack}>
-                    <span className={styles.statFill} style={{ width: `${(p.stats![k] / 99) * 100}%` }} />
+                    <span className={`${styles.statFill} stat-fill`} style={{ width: `${(p.stats![k] / 99) * 100}%` }} />
                   </span>
                   <span className={styles.statVal}>{p.stats![k]}</span>
                 </div>

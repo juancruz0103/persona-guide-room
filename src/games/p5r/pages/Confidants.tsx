@@ -8,6 +8,7 @@ import { CONFIDANTS, KIND_LABEL, TAG_LABEL, type ConfidantTag } from '../service
 import { normalize } from '../services/gameText';
 import styles from './Confidants.module.css';
 import { L, tr } from '../../../i18n';
+import { tiltHandlers } from '../../../shared/tilt';
 import { useAllProgress } from '../../../core/account/progress';
 
 type Group = 'all' | 'normal' | 'special';
@@ -127,7 +128,7 @@ export default function Confidants() {
             const special = isSpecial(c.kind);
             return (
               <li key={c.id}>
-                <Link to={`/p5r/confidentes/${c.id}`} className={`${styles.card} ${special ? styles.cardSpecial : ''}`}>
+                <Link to={`/p5r/confidentes/${c.id}`} className={`${styles.card} ${special ? styles.cardSpecial : ''} tarot`} {...tiltHandlers}>
                   <ImagePlaceholder
                     className={styles.portrait}
                     src={confidantImage(c.id)}

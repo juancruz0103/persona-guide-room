@@ -32,6 +32,7 @@ export default function Account() {
         <h1 className={styles.title}>{L('Iniciar sesión', 'Log in')}</h1>
         <p className={styles.lead}>{base === '/p3r' ? L('Con tu cuenta guardás el progreso de tus vínculos y publicás tus builds.', 'With your account you save your Social Link progress and publish your builds.') : L('Con tu cuenta guardás el progreso de tus confidentes y tus Personas favoritas.', 'With your account you save your confidant progress and your favorite Personas.')}</p>
 
+        <span className="lift-wrap">
         <button type="button" className={`btn btn--light ${styles.full}`} onClick={google}>
           <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
             <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
@@ -41,6 +42,7 @@ export default function Account() {
           </svg>
           {L('Entrar con Google', 'Log in with Google')}
         </button>
+        </span>
         {error && <p className={styles.error} role="alert">{error}</p>}
         <p className={styles.or}>
           {L('Si es tu primera vez, la cuenta se crea sola al entrar.', 'If it is your first time, your account is created when you log in.')}

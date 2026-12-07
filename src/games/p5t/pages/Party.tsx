@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useSessionState } from '../../../shared/hooks/useSessionState';
 import header from '../../p5r/components/CalculatorHeader.module.css';
@@ -25,6 +25,15 @@ function Tree({ m, index, selected, onSelect }: { m: Member; index: number; sele
   const cy = (n: TreeNode) => n.y * RH + NH / 2;
   const width = (Math.max(...nodes.map((n) => n.x)) - minX) * CW + NW;
   const height = Math.max(...nodes.map((n) => n.y)) * RH + NH;
+  // T4: al pasar por una habilidad se enciende el camino desde la raíz hasta ella
+  const [hover, setHover] = useState<string | null>(null);
+  const lit = new Set<string>();
+  const walk = (id: string) => {
+    if (lit.has(id)) return;
+    lit.add(id);
+    byId.get(id)?.parents.forEach(walk);
+  };
+  if (hover) walk(hover);
   return (
     <section className={styles.tree}>
       <h2 className={styles.treeName}>{tx(m.trees[index])}</h2>
@@ -32,11 +41,12 @@ function Tree({ m, index, selected, onSelect }: { m: Member; index: number; sele
         <div className={styles.canvas} style={{ width, height }}>
           <svg className={styles.lines} width={width} height={height} aria-hidden="true">
             {nodes.flatMap((n) => n.parents.map((p) => byId.get(p)).filter((p): p is TreeNode => !!p)
-              .map((p) => <line key={`${p.id}-${n.id}`} x1={cx(p)} y1={cy(p)} x2={cx(n)} y2={cy(n)} />))}
+              .map((p) => <line key={`${p.id}-${n.id}`} className={lit.has(p.id) && lit.has(n.id) ? 'path-lit' : undefined} x1={cx(p)} y1={cy(p)} x2={cx(n)} y2={cy(n)} />))}
           </svg>
           {nodes.map((n) => (
             <button key={n.id} type="button" onClick={() => onSelect(n)} aria-pressed={selected === n.id}
-              className={`${styles.node} ${styles[n.kind] ?? ''} ${n.strongest ? styles.strongest : ''} ${selected === n.id ? styles.selected : ''}`}
+              onPointerEnter={() => setHover(n.id)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(n.id)} onBlur={() => setHover(null)}
+              className={`${styles.node} ${styles[n.kind] ?? ''} ${n.strongest ? styles.strongest : ''} ${selected === n.id ? styles.selected : ''} ${lit.has(n.id) ? 'node-lit' : ''}`}
               style={{ left: cx(n) - NW / 2, top: cy(n) - NH / 2 }}>
               <span className={styles.nodeName}>{tx(n.name)}</span>
               <span className={styles.cost}>{n.cost ? `${n.cost} PC` : L('Inicial', 'Starting')}</span>
@@ -144,6 +154,14 @@ export default function Party() {
   const m = getMember(memberId);
   const [tab, setTab] = useSessionState<Tab>('p5t.party.tab', 'tree');
   const [sel, setSel] = useState<TreeNode | null>(null);
+  // T5: el contenido nuevo entra desde el lado de la pestaña elegida
+  const order: Tab[] = ['tree', 'skills', 'weapons'];
+  const prevTab = useRef(tab);
+  const dir = order.indexOf(tab) >= order.indexOf(prevTab.current) ? 'right' : 'left';
+  const changedTab = prevTab.current !== tab;
+  useEffect(() => {
+    prevTab.current = tab;
+  }, [tab]);
   const TABS: [Tab, string][] = [
     ['tree', L('Árbol de habilidades', 'Skill tree')],
     ['skills', m?.persona ? L(`Habilidades de ${tx(m.persona)}`, `${tx(m.persona)}'s skills`) : L('Habilidades', 'Skills')],
@@ -161,7 +179,7 @@ export default function Party() {
         <nav className={styles.members} aria-label={L('Miembros del grupo', 'Party members')}>
           {getParty().map((x) => (
             <Link key={x.id} to={`/p5t/ladrones/${x.id}`} onClick={() => setSel(null)} aria-current={x.id === memberId ? 'page' : undefined}
-              className={`${styles.member} ${x.id === memberId ? styles.memberOn : ''}`}>{tx(x.codename)}</Link>
+              className={`${styles.member} ${x.id === memberId ? `${styles.memberOn} member-on` : ''} member-tab`}>{tx(x.codename)}</Link>
           ))}
         </nav>
         {!m ? (
@@ -169,7 +187,7 @@ export default function Party() {
         ) : (
           <>
             <header className={styles.hero}>
-              {memberImage(m.id) && <img loading="lazy" decoding="async" className={styles.portrait} src={memberImage(m.id)} alt={tx(m.codename)} />}
+              {memberImage(m.id) && <img key={m.id} loading="lazy" decoding="async" className={`${styles.portrait} hop-in`} src={memberImage(m.id)} alt={tx(m.codename)} />}
               <div className={styles.head}>
                 <span className={styles.code}>{tx(m.codename)}</span>
                 <span className={styles.facts}>
@@ -184,6 +202,7 @@ export default function Party() {
                   className={`btn ${tab === id ? 'btn--dark' : 'btn--light'}`}>{label}</button>
               ))}
             </div>
+            <div key={tab} className={changedTab ? `tab-panel from-${dir}` : undefined}>
             {tab === 'tree' && (
               <>
                 <div className={styles.trees}>
@@ -203,6 +222,7 @@ export default function Party() {
             )}
             {tab === 'skills' && <Skills m={m} />}
             {tab === 'weapons' && <Weapons m={m} />}
+            </div>
           </>
         )}
       </div>

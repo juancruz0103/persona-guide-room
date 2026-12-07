@@ -8,6 +8,7 @@ import { getPersona } from '../services/personas';
 import { personaName, skillName } from '../services/gameText';
 import styles from './BuildTimeline.module.css';
 import { L } from '../../../i18n';
+import { useInView } from '../../../shared/hooks/useInView';
 
 /** Requisitos detectados solos a partir de las Personas de la build. */
 export function BuildRequirements({ steps, cards }: { steps: BuildStep[]; cards: BuildCard[] }) {
@@ -73,22 +74,24 @@ export function BuildRequirements({ steps, cards }: { steps: BuildStep[]; cards:
 
 /** La ruta de fusiones paso a paso, con la Persona final y las skill cards. */
 export function BuildTimeline({ steps, cards }: { steps: BuildStep[]; cards: BuildCard[] }) {
+  // B2: la línea de pasos se dibuja de arriba abajo y cada paso aparece cuando la línea llega
+  const [tlRef, tlSeen] = useInView<HTMLDivElement>(0.05);
   const resultStep = new Map<string, number>();
   const last = steps[steps.length - 1];
   return (
-    <div className={styles.timeline}>
+    <div ref={tlRef} className={`${styles.timeline} timeline-fx ${tlSeen ? 'is-seen' : ''}`}>
       {steps.map((s, i) => {
         const isLast = i === steps.length - 1;
         const check = checkStep(s);
         const view = (
-          <div className={`${styles.step} ${isLast ? styles.stepFinal : ''}`}>
+          <div className={`${styles.step} ${isLast ? styles.stepFinal : ''} tl-step`} style={{ ['--si' as string]: i }}>
             <div className={styles.stepHead}>
               <span className={styles.num}>{i + 1}</span>
               <span className={styles.stepTitle}>
                 {isLast ? L('Fusión final', 'Final fusion') : `${L('Paso', 'Step')} ${i + 1}`}
                 {s.ingredients.length > 2 && <span className={styles.kind}> · {L('Fusión avanzada', 'Advanced fusion')}</span>}
               </span>
-              {check === 'ok' && <span className={styles.ok}>✓ {L('Combinación verificada', 'Verified combination')}</span>}
+              {check === 'ok' && <span className={`${styles.ok} ok-pop`}>✓ {L('Combinación verificada', 'Verified combination')}</span>}
               {check === 'bad' && <span className={styles.bad}>✗ {L('Esta combinación no da ese resultado', 'This combination does not give that result')}</span>}
             </div>
             <div className={styles.row}>

@@ -16,7 +16,7 @@ export function GameMenu({ id, current, onClose }: Props) {
     <div id={id} className={styles.panel}>
       <span className="label label-accent">{t().gameMenu.title}</span>
       <ul className={styles.list}>
-        {GAMES.map((g) => {
+        {GAMES.map((g, i) => {
           const isCurrent = g.id === current;
           const content = (
             <>
@@ -29,7 +29,8 @@ export function GameMenu({ id, current, onClose }: Props) {
             </>
           );
           return (
-            <li key={g.id}>
+            // S4: cada juego entra un poco después del anterior y su color se usa al pasar el cursor
+            <li key={g.id} style={{ ['--i' as string]: i, ['--sw' as string]: g.swatch }}>
               {g.available ? (
                 <Link
                   to={`/${g.id}`}

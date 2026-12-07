@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../../core/account/AuthContext';
 import { useFavorites } from '../../../core/account/favorites';
@@ -7,6 +8,8 @@ import { L } from '../../../i18n';
 
 /** Estrella para marcar una Persona como favorita. Sin sesión, lleva a iniciar sesión. */
 export function FavoriteButton({ personaId }: { personaId: string }) {
+  // R15 (Royal): al marcarla, salen puntos dorados alrededor de la estrella
+  const [burst, setBurst] = useState(0);
   const { user } = useAuth();
   const base = useGameBase();
   const { isFavorite, toggle, loading } = useFavorites();
@@ -23,11 +26,15 @@ export function FavoriteButton({ personaId }: { personaId: string }) {
   return (
     <button
       type="button"
-      className={`${styles.btn} ${on ? styles.on : ''}`}
+      className={`${styles.btn} ${on ? styles.on : ''} fav-btn`}
       aria-pressed={on}
       disabled={loading}
-      onClick={() => void toggle(personaId)}
+      onClick={() => {
+        if (!on) setBurst((n) => n + 1);
+        void toggle(personaId);
+      }}
     >
+      {burst > 0 && <span key={burst} className="fav-burst" aria-hidden="true" />}
       <Star filled={on} /> {on ? L('En favoritas', 'In favorites') : L('Agregar a favoritas', 'Add to favorites')}
     </button>
   );

@@ -67,7 +67,7 @@ export default function Hearts() {
           </select>
         </label>
         {groups.map((g) => (
-          <details key={g.item} className={styles.card}>
+          <details key={g.item} className={`${styles.card} wave-row`}>
             <summary>
               <span className={styles.name}>{itemName(g.item)}</span>
               <span className={styles.from}>

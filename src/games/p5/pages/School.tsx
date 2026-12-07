@@ -110,7 +110,7 @@ export default function School() {
                   <p className={styles.topic}>{q.topic}</p>
                   <div className={styles.answer}>
                     <span className={styles.answerLabel}>{L('Respuesta', 'Answer')}</span>
-                    <span className={styles.answerText}>{q.answer}</span>
+                    <span className={`${styles.answerText} answer-mark`}>{q.answer}</span>
                   </div>
                   {!isEn() && <p className={styles.note}>{L('En inglés', 'In English')}: {q.src.answer.en}</p>}
                 </div>

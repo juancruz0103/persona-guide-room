@@ -21,6 +21,8 @@ import { L } from '../../../i18n';
 
 /** Una build: la línea de fusiones paso a paso, likes y comentarios. */
 export default function BuildView() {
+  // B4: el corazón late al dar «me gusta»
+  const [beat, setBeat] = useState(0);
   const { buildId = '' } = useParams();
   const { user, profile } = useAuth();
   const navigate = useNavigate();
@@ -86,8 +88,8 @@ export default function BuildView() {
         {build.hidden && <p className={styles.hiddenNote}>{L('Esta build está oculta por moderación: solo la ves vos.', 'This build is hidden by moderation: only you can see it.')}</p>}
         {build.description && <p className={styles.desc}>{build.description}</p>}
         <div className={styles.actions}>
-          <button type="button" className={`${styles.likeBtn} ${liked ? styles.liked : ''}`} aria-pressed={liked} onClick={toggleLike}>
-            ♥ {likes}
+          <button type="button" className={`${styles.likeBtn} ${liked ? styles.liked : ''}`} aria-pressed={liked} onClick={() => { if (!liked) setBeat((n) => n + 1); toggleLike(); }}>
+            <span key={beat} className={beat ? 'heart-beat' : undefined}>♥</span> {likes}
           </button>
           {mine && (
             <Link to={`/p4r/builds/${build.id}/editar`} className={styles.smallBtn}>

@@ -1,11 +1,14 @@
 import styles from './About.module.css';
 import { L } from '../i18n';
 import { useGameBase } from '../shared/hooks/useGameBase';
+import { useInView } from '../shared/hooks/useInView';
 
 const MAIL = 'personaguyconsultas@gmail.com';
 
 /** Sobre nosotros: qué es el proyecto, contacto y donaciones. */
 export default function About() {
+  // S11: los recuadros suben uno detrás de otro al llegar a ellos
+  const [cardsRef, cardsSeen] = useInView<HTMLElement>();
   const p3r = useGameBase() === '/p3r';
   return (
     <>
@@ -28,7 +31,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className={`container ${styles.cards}`}>
+      <section ref={cardsRef} className={`container ${styles.cards} reveal-stagger ${cardsSeen ? 'is-seen' : ''}`}>
         <article className={`${styles.card} ${styles.wide}`}>
           <h2 className={styles.cardTitle}>{L('Quién está detrás', 'Who is behind it')}</h2>
           <p>

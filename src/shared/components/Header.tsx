@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import type { GameInfo } from '../../core/types';
 import { t } from '../../i18n/es';
@@ -35,6 +35,18 @@ export function Header({ game }: Props) {
     };
   }, [open]);
 
+  // S1: la línea del menú se desliza hasta el ítem bajo el cursor y vuelve al activo al salir.
+  const navRef = useRef<HTMLElement>(null);
+  const [bar, setBar] = useState<{ left: number; width: number; on: boolean }>({ left: 0, width: 0, on: false });
+  const moveBar = useCallback((el: HTMLElement | null, on: boolean) => {
+    if (!el || !navRef.current) return setBar((b) => ({ ...b, on: false }));
+    const n = navRef.current.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    setBar({ left: r.left - n.left, width: r.width, on });
+  }, []);
+  const activeLink = () => navRef.current?.querySelector<HTMLElement>('[aria-current="page"]') ?? null;
+  useLayoutEffect(() => moveBar(activeLink(), false), [location.pathname, moveBar]);
+
   const base = `/${game.id}`;
   const links = [
     { to: base, label: t().nav.home, end: true },
@@ -67,17 +79,24 @@ export function Header({ game }: Props) {
             <span /><span /><span />
           </button>
           <Link to={base} className={styles.logo}>
-            <span className={styles.logoMark}>PGR</span>
+            <span className={styles.logoMark}><span>PGR</span></span>
             <span className={styles.logoText}>Persona Guide Room</span>
           </Link>
         </div>
 
-        <nav aria-label={t().nav.mainMenu} className={styles.nav}>
+        <nav
+          ref={navRef}
+          aria-label={t().nav.mainMenu}
+          className={`${styles.nav} ${bar.on ? styles.navHover : ''}`}
+          onPointerLeave={() => moveBar(activeLink(), false)}
+        >
+          <span aria-hidden="true" className={styles.navBar} style={{ left: bar.left, width: bar.width }} />
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
               end={l.end}
+              onPointerEnter={(e) => moveBar(e.currentTarget, true)}
               className={({ isActive }) => `${styles.link} ${l.end ? styles.homeLink : ''} ${isActive ? styles.active : ''}`}
             >
               {l.label}

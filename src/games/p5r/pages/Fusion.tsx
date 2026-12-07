@@ -118,9 +118,10 @@ export default function Fusion() {
           <span className={`${styles.op} ${styles.eq}`} aria-hidden="true">=</span>
           <div className={styles.slot}>
             <span className="label label-accent">{L('Resultado', 'Result')}</span>
-            <div role="status" aria-live="polite">
+            <div role="status" aria-live="polite" className="awaken-wrap">
               {result ? (
-                <Link to={`/p5r/calculadora/persona/${result.result.id}`} className={styles.resultCard}>
+                // R8: cada resultado nuevo entra girando con un destello y un anillo rojo (la key lo reinicia)
+                <Link key={`${pa?.id}-${pb?.id}`} to={`/p5r/calculadora/persona/${result.result.id}`} className={`${styles.resultCard} awaken`}>
                   <ImagePlaceholder className={styles.resultImage} label={personaName(result.result)}
                     src={personaImage(result.result.id, 'side')} focus="50% 15%"
                     corner={getArcana(result.result.arcana).numeral} />

@@ -66,7 +66,7 @@ export default function Links() {
           const a = getArcana(l.arcana);
           return (
             <li key={l.id}>
-              <Link to={l.id} className={styles.card}>
+              <Link to={l.id} className={`${styles.card} portrait-card`}>
                 <LinkPortrait link={l} className={styles.photo} />
                 <div className={styles.body}>
                   <span className={styles.arc}>{a.numeral && `${a.numeral} · `}{a.name}</span>

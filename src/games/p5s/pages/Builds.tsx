@@ -91,7 +91,7 @@ export function BuildCard({ build: b }: { build: Build }) {
   const p = getPersona(b.persona_id);
   const img = personaImage(b.persona_id, 'side');
   return (
-    <Link to={`/p5s/builds/${b.id}`} className={styles.card}>
+    <Link to={`/p5s/builds/${b.id}`} className={`${styles.card} build-card`}>
       {img ? (
         <img loading="lazy" decoding="async" src={img} alt="" className={`${styles.cardImg}`} style={{ objectFit: 'contain' }} />
       ) : (
