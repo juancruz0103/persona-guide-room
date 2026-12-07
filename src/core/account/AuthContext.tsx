@@ -55,13 +55,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let unsubscribe = () => {};
     const start = async () => {
       window.removeEventListener('pgr:supabase', start);
-      const { supabase, takeDestination } = await sb();
+      // Si la base no responde (caída, sin internet), el botón de entrar no puede quedar escondido esperando:
+      // a los 6 s se deja de esperar y se muestra igual.
+      const stopWaiting = () => alive && setLoading(false);
+      const giveUp = setTimeout(stopWaiting, 6000);
+      const finish = () => {
+        clearTimeout(giveUp);
+        stopWaiting();
+      };
+      let mod: Awaited<ReturnType<typeof sb>>;
+      try {
+        mod = await sb();
+      } catch {
+        return finish();
+      }
+      const { supabase, takeDestination } = mod;
       if (!alive) return;
-      supabase.auth.getSession().then(({ data }) => {
-        const u = data.session?.user ?? null;
-        setUser(u);
-        loadProfile(u).finally(() => setLoading(false));
-      });
+      supabase.auth
+        .getSession()
+        .then(({ data }) => {
+          const u = data.session?.user ?? null;
+          setUser(u);
+          return loadProfile(u).catch(() => {});
+        })
+        .catch(() => {})
+        .finally(finish);
       const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       const u = session?.user ?? null;
       setUser(u);
