@@ -1,5 +1,7 @@
 import linksJson from '../data/generated/links.json';
 import { LINKS, type LinkMeta } from '../data/links';
+// La lista y el id de progreso viven en data/links (sin diálogos): la lista de vínculos no espera a los diálogos.
+export { getAllLinks, progressId } from '../data/links';
 import { getAllPersonas } from './personas';
 import type { ArcanaId, Persona } from '../types';
 
@@ -13,7 +15,6 @@ export interface LinkEvent { event: string; rank: number; route: Route; choices:
 
 const DIALOGS = linksJson as unknown as Record<string, LinkEvent[]>;
 
-export const getAllLinks = (): LinkMeta[] => LINKS;
 export const getLink = (id: string): LinkMeta | undefined => LINKS.find((l) => l.id === id);
 export const linkEvents = (id: string): LinkEvent[] => DIALOGS[id] ?? [];
 
@@ -33,4 +34,3 @@ export function eventsByRank(id: string): { rank: number; route: Route; events: 
   return out.sort((a, b) => a.rank - b.rank || order[a.route] - order[b.route]);
 }
 
-export const progressId = (id: string) => `p4g-${id}`;

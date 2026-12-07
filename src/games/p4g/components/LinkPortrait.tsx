@@ -1,19 +1,17 @@
 import { SpoilerCover } from '../../p5r/components/SpoilerCover';
-import { personaImage } from '../services/images';
-import { maxPersona } from '../services/links';
 import { isFullArt, linkImage } from '../data/linkImages';
 import type { LinkMeta } from '../data/links';
 import styles from './LinkPortrait.module.css';
 import { L } from '../../../i18n';
 
 /**
- * Imagen del vínculo: el retrato oficial del personaje o, si no hay, la Persona que se desbloquea al máximo.
+ * Imagen del vínculo: el retrato oficial del personaje.
  * Juicio va tapado con spoiler.
  */
 export function LinkPortrait({ link, className, eager }: { link: LinkMeta; className?: string; eager?: boolean }) {
+  // Todos los vínculos tienen retrato propio; sin él, el marco queda vacío (no se trae la tabla de Personas solo para esto).
   const own = linkImage(link.id);
-  const p = maxPersona(link.arcana);
-  const src = own ?? (p ? personaImage(p.id) : undefined);
+  const src = own;
   const box = (
     <div className={`${styles.box} p4g-art ${className ?? ''}`}>
       {src && <img src={src} alt="" className={own ? (isFullArt(link.id) ? styles.full : styles.char) : styles.img} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />}

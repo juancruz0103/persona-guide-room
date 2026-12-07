@@ -103,3 +103,7 @@ export function scheduleText(l: LinkMeta): string {
   const slot = l.slot === 'night' ? L(', de noche', ', at night') : L(', de día', ', daytime');
   return days + extra + slot;
 }
+
+/** Lista de vínculos y su id de progreso (livianos: la página de la lista no necesita los diálogos). */
+export const getAllLinks = (): LinkMeta[] => LINKS;
+export const progressId = (arcana: ArcanaId) => `p3r-${arcana}`;
