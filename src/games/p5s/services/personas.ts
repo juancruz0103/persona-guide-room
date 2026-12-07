@@ -3,6 +3,8 @@ import skillsJson from '../data/generated/skills.json';
 import type { ArcanaId, Persona, SkillInfo } from '../types';
 import { ARCANAS } from '../data/arcana';
 import { L } from '../../../i18n';
+import type { CatalogFilters } from './catalogFilters';
+export * from './catalogFilters';
 
 const PERSONAS = personasJson as unknown as Persona[];
 const SKILLS = skillsJson as unknown as Record<string, SkillInfo>;
@@ -27,17 +29,6 @@ export const PARTY_OWNER: Record<string, string> = {
   oracle: 'Oracle', noir: 'Noir', wolf: 'Wolf', sophia: 'Sophia',
 };
 
-export interface CatalogFilters {
-  query: string;
-  arcanas: ArcanaId[];
-  minLevel: number;
-  maxLevel: number;
-  kind: 'all' | 'normal' | 'party';
-  /** Mostrar la Persona despertada de Sophia (spoiler) */
-  evolved?: boolean;
-  sort: 'level-asc' | 'level-desc' | 'name-asc' | 'arcana';
-}
-export const DEFAULT_FILTERS: CatalogFilters = { query: '', arcanas: [], minLevel: 1, maxLevel: 99, kind: 'all', sort: 'arcana' };
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const arcanaIndex = (id: ArcanaId) => ARCANAS.findIndex((a) => a.id === id);
