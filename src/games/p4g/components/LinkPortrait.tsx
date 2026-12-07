@@ -1,7 +1,7 @@
 import { SpoilerCover } from '../../p5r/components/SpoilerCover';
 import { personaImage } from '../services/images';
 import { maxPersona } from '../services/links';
-import { linkImage } from '../data/linkImages';
+import { isFullArt, linkImage } from '../data/linkImages';
 import type { LinkMeta } from '../data/links';
 import styles from './LinkPortrait.module.css';
 import { L } from '../../../i18n';
@@ -16,7 +16,7 @@ export function LinkPortrait({ link, className }: { link: LinkMeta; className?: 
   const src = own ?? (p ? personaImage(p.id) : undefined);
   const box = (
     <div className={`${styles.box} p4g-art ${className ?? ''}`}>
-      {src && <img src={src} alt="" className={own ? styles.char : styles.img} loading="lazy" decoding="async" />}
+      {src && <img src={src} alt="" className={own ? (isFullArt(link.id) ? styles.full : styles.char) : styles.img} loading="lazy" decoding="async" />}
     </div>
   );
   return link.spoiler ? (
