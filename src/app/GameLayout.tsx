@@ -24,7 +24,7 @@ export function GameLayout() {
       <Header game={game} />
       <main id="contenido">
         {/* La carga de cada página queda dentro del layout: el header y el footer no desaparecen mientras baja. */}
-        <Suspense fallback={<div className="container" style={{ padding: '64px 0', minHeight: '70vh' }}>{L('Cargando…', 'Loading…')}</div>}>
+        <Suspense fallback={<div className="container" style={{ padding: '64px 0', minHeight: '100vh' }}>{L('Cargando…', 'Loading…')}</div>}>
           <Outlet />
         </Suspense>
       </main>

@@ -1,0 +1,3 @@
+# Persona Guide Room: guía fan de la saga Persona. Todo el sitio se puede indexar.
+User-agent: *
+Allow: /
