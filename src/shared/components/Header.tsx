@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { requestWipe } from './PageWipe';
+
+/** Sección principal de una ruta: /juego o /juego/seccion. */
+const sectionOf = (path: string) => path.split('/').slice(0, 3).join('/');
 import type { GameInfo } from '../../core/types';
 import { t } from '../../i18n/es';
 import { L } from '../../i18n';
@@ -97,6 +101,10 @@ export function Header({ game }: Props) {
               to={l.to}
               end={l.end}
               onPointerEnter={(e) => moveBar(e.currentTarget, true)}
+              onClick={() => {
+                // Solo entre secciones principales: dentro de la misma (subpáginas, pestañas) no hay barrido.
+                if (sectionOf(location.pathname) !== l.to) requestWipe();
+              }}
               className={({ isActive }) => `${styles.link} ${l.end ? styles.homeLink : ''} ${isActive ? styles.active : ''}`}
             >
               {l.label}

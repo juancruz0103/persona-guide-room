@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes, useParams } from 'react-router-dom
 import type { ComponentType } from 'react';
 import { DEFAULT_GAME } from '../core/games';
 import { GameLayout } from './GameLayout';
+import { PageWipe } from '../shared/components/PageWipe';
 import { ScrollToTop } from './ScrollToTop';
 import { AuthProvider } from '../core/account/AuthContext';
 import { L, useLang } from '../i18n';
@@ -133,6 +134,7 @@ export function App() {
     <AuthProvider key={lang}>
     <HashRouter>
       <ScrollToTop />
+      <PageWipe />
       <Suspense fallback={<div className="container" style={{ padding: '64px 0' }}>{L('Cargando…', 'Loading…')}</div>}>
         <Routes>
           <Route path="/" element={<Navigate to={`/${DEFAULT_GAME}`} replace />} />

@@ -148,7 +148,7 @@ export default function LinkProfile() {
 
   const maxBox = (
     <div className={styles.rankMax}>
-      <img src={rankMaxImg} alt="" width={720} height={663} loading="lazy" />
+      <img className="emblem-pop" src={rankMaxImg} alt="" width={720} height={663} loading="lazy" />
       <span className={styles.rankMaxText}>
         <span className={styles.rankMaxKicker}>{L('Rango máximo', 'Max rank')}</span>
         <span>{link.id === 'fool'

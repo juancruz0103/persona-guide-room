@@ -1122,14 +1122,46 @@
 
 /* ===================== PERSONA 4 REVIVAL (oculta) ===================== */
 
-/* V3 · Rango máximo: el emblema entra girando y rebota */
-[data-game='p4r'] .emblem-pop {
+/* V3 · Rango máximo: el emblema entra con un golpe propio de cada juego */
+.emblem-pop {
   animation: emblemPop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 @keyframes emblemPop {
   from {
     opacity: 0;
     transform: scale(0) rotate(-25deg);
+  }
+}
+/* Royal y P5: cae como un sello, grande e inclinado */
+[data-game='p5r'] .emblem-pop,
+[data-game='p5'] .emblem-pop {
+  animation: emblemStamp 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes emblemStamp {
+  from {
+    opacity: 0;
+    transform: scale(1.8) rotate(12deg);
+  }
+}
+/* Reload: sube desde abajo con un destello celeste */
+[data-game='p3r'] .emblem-pop {
+  animation: emblemRise 0.8s var(--ease);
+}
+@keyframes emblemRise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: brightness(2.2) drop-shadow(0 0 16px var(--c-primary));
+  }
+}
+/* Golden: gira sobre sí mismo como una carta dorada */
+[data-game='p4g'] .emblem-pop {
+  animation: emblemFlip 0.8s var(--ease);
+}
+@keyframes emblemFlip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateY(-180deg) scale(0.6);
   }
 }
 

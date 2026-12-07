@@ -164,7 +164,7 @@ export default function LinkProfile() {
           <div className={styles.rankTitle}><span className={styles.rankNum}>{L('Rango', 'Rank')} {sel}</span></div>
           {sel === 10 && (
             <div className={styles.rankMax}>
-              <img src={rankMaxImg} alt="" width={720} height={684} loading="lazy" />
+              <img className="emblem-pop" src={rankMaxImg} alt="" width={720} height={684} loading="lazy" />
               <span className={styles.rankMaxText}>
                 <span className={styles.rankMaxKicker}>{L('Rango máximo', 'Max rank')}</span>
                 <span>{L(`El vínculo con ${link.who[0].split(' ')[0]} está al máximo.`, `Your bond with ${link.who[1].split(' ')[0]} is at its max.`)}</span>
