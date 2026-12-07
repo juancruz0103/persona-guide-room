@@ -10,6 +10,10 @@ const byName = (files: Record<string, string>) =>
 
 const CONFIDANTS = byName(confidantFiles);
 const PERSONAS = byName(personaFiles);
+const THUMBS = byName(import.meta.glob('../assets/personas/sm/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>);
+
+/** Miniatura para tarjetas (solo vista de costado); si no hay, la grande. */
+export const personaThumb = (id: string): string | undefined => THUMBS[`${id}-iz`];
 
 /** Silueta del confidente (pantalla de habilidades del juego). */
 export const confidantImage = (id: string): string | undefined => CONFIDANTS[id];

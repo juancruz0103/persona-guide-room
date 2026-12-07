@@ -29,7 +29,6 @@ export function SpoilerCover({
         e.stopPropagation();
         setShown(true);
       }}
-      aria-label={L('Spoiler: mostrar la imagen', 'Spoiler: show the image')}
     >
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M3 3l18 18" />

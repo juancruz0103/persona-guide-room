@@ -4,6 +4,11 @@
  */
 const files = import.meta.glob('../assets/personas/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const PERSONAS = Object.fromEntries(Object.entries(files).map(([p, url]) => [p.split('/').pop()!.replace('.webp', ''), url]));
+const thumbFiles = import.meta.glob('../assets/personas/sm/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const THUMBS = Object.fromEntries(Object.entries(thumbFiles).map(([p, url]) => [p.split('/').pop()!.replace('.webp', ''), url]));
+
+/** Miniatura para tarjetas (vista de costado). */
+export const personaThumb = (id: string): string | undefined => THUMBS[`${id}-iz`];
 
 /** «profile» = mirando a la derecha (ficha); «side» = mirando a la izquierda (tarjetas). */
 export const personaImage = (id: string, view: 'profile' | 'side' = 'side'): string | undefined =>

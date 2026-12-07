@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
-import { supabase } from './supabase';
-import { useAuth } from './AuthContext';
+import { useCallback, useEffect, useState } from "react";
+import { useAuth } from "./AuthContext";
+
+// Supabase se baja solo si hay sesión: quien navega sin cuenta no carga el cliente (~60 KB comprimido).
+const db = async () => (await import("./supabase")).supabase;
 
 /** Personas favoritas del usuario (requiere sesión). */
 export function useFavorites() {
@@ -16,16 +18,18 @@ export function useFavorites() {
     }
     let alive = true;
     setLoading(true);
-    supabase
-      .from('favorite_personas')
-      .select('persona_id')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false })
-      .then(({ data }) => {
-        if (!alive) return;
-        setIds((data ?? []).map((r) => r.persona_id as string));
-        setLoading(false);
-      });
+    void db().then((supabase) =>
+      supabase
+        .from("favorite_personas")
+        .select("persona_id")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .then(({ data }) => {
+          if (!alive) return;
+          setIds((data ?? []).map((r) => r.persona_id as string));
+          setLoading(false);
+        }),
+    );
     return () => {
       alive = false;
     };
@@ -36,10 +40,20 @@ export function useFavorites() {
       if (!user) return;
       if (ids.includes(personaId)) {
         setIds((v) => v.filter((x) => x !== personaId));
-        await supabase.from('favorite_personas').delete().eq('user_id', user.id).eq('persona_id', personaId);
+        await (
+          await db()
+        )
+          .from("favorite_personas")
+          .delete()
+          .eq("user_id", user.id)
+          .eq("persona_id", personaId);
       } else {
         setIds((v) => [personaId, ...v]);
-        await supabase.from('favorite_personas').insert({ user_id: user.id, persona_id: personaId });
+        await (
+          await db()
+        )
+          .from("favorite_personas")
+          .insert({ user_id: user.id, persona_id: personaId });
       }
     },
     [user, ids],

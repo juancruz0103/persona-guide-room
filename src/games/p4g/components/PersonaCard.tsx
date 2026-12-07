@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ImagePlaceholder } from '../../../shared/components/ImagePlaceholder';
-import { personaImage } from '../services/images';
+import { personaImage, personaThumb } from '../services/images';
 import { getArcana } from '../data/arcana';
 import { PARTY_OWNER } from '../services/personas';
 import { personaName } from '../services/text';
@@ -20,7 +20,7 @@ export function PersonaCard({ persona }: { persona: Persona }) {
   return (
     <Link to={`/p4g/calculadora/persona/${persona.id}`} className={`${styles.card} pcard`}>
       <SpoilerCover active={isSpoiler(persona)} className={`${styles.image} pcard-img`} label={L('Spoiler · tocá para ver', 'Spoiler · tap to see')}>
-        <ImagePlaceholder className={`${styles.image} p4g-art`} src={personaImage(persona.id)} focus="50% 20%" label={personaImage(persona.id) ? personaName(persona) : L('Imagen de Persona', 'Persona image')} corner={arcana.numeral} badge={badge} />
+        <ImagePlaceholder className={`${styles.image} p4g-art`} src={personaImage(persona.id)} thumb={personaThumb(persona.id)} focus="50% 20%" label={personaImage(persona.id) ? personaName(persona) : L('Imagen de Persona', 'Persona image')} corner={arcana.numeral} badge={badge} />
       </SpoilerCover>
       <div className={styles.body}>
         <span className={styles.name}>{personaName(persona)}</span>
