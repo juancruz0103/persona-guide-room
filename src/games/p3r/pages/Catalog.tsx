@@ -86,7 +86,7 @@ export default function Catalog() {
               <div className={styles.toolbar}>
                 <span>{L('Cargando Personas…', 'Loading Personas…')}</span>
               </div>
-              <div style={{ minHeight: '70vh' }} />
+              <div style={{ minHeight: '100vh' }} />
             </section>
           }
         >

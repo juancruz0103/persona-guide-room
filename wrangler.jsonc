@@ -1,11 +1,12 @@
 // Publicación en Cloudflare (Worker con archivos estáticos).
+// Las rutas internas van después de #, así que una dirección que no existe devuelve 404 (y robots.txt, llms.txt son archivos reales).
 // El nombre tiene que coincidir con el "Project name" del panel de Cloudflare.
 {
   "name": "personaguy",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page"
   },
   // Versiones de prueba de otras ramas (por ejemplo p3r). Puede quedar vacío.
   "previews": {}

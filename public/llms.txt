@@ -1,0 +1,19 @@
+# Persona Guide Room
+
+> Guía interactiva y gratuita de la saga Persona (proyecto fan, no oficial): calculadora de fusiones, confidentes y vínculos con las mejores respuestas, y builds paso a paso. En castellano e inglés. Persona es propiedad de ATLUS / SEGA.
+
+La página es una sola aplicación: cada sección se abre con una dirección que termina en `#/juego/sección`.
+
+## Juegos
+
+- [Persona 5 Royal](https://personaguy.personaguide.workers.dev/#/p5r): calculadora de fusiones, confidentes, respuestas de clases y builds
+- [Persona 5](https://personaguy.personaguide.workers.dev/#/p5): calculadora de fusiones, confidentes, respuestas de clases y builds
+- [Persona 3 Reload](https://personaguy.personaguide.workers.dev/#/p3r): calculadora de fusiones, vínculos sociales, respuestas de clases y builds
+- [Persona 4 Golden](https://personaguy.personaguide.workers.dev/#/p4g): calculadora de fusiones (con skill cards y pronóstico), vínculos sociales, respuestas de clases y builds
+- [Persona 5 Strikers](https://personaguy.personaguide.workers.dev/#/p5s): calculadora de fusiones, vínculo y builds
+- [Persona 5 Tactica](https://personaguy.personaguide.workers.dev/#/p5t): calculadora de fusiones y Ladrones Fantasma
+
+## Más
+
+- [Sobre el proyecto, contacto y donaciones](https://personaguy.personaguide.workers.dev/#/p5r/sobre-nosotros)
+- [Privacidad](https://personaguy.personaguide.workers.dev/privacidad.html)
