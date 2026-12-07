@@ -57,7 +57,7 @@ export default function Catalog() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggleArcana(a.id)}
-                    className={`${styles.chip} ${on ? styles.chipOn : ''}`}
+                    className={`${styles.chip} ${on ? styles.chipOn : ''} filter-chip`}
                   >
                     {a.name}
                   </button>

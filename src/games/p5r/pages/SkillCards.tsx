@@ -39,7 +39,7 @@ function Row({ row, showPower }: { row: SkillCardRow; showPower?: boolean }) {
   const meta = skillMeta(skill);
 
   return (
-    <li className={`${styles.row} ${exclusive ? styles.rowExcl : ''}`}>
+    <li className={`${styles.row} ${exclusive ? styles.rowExcl : ''} skill-row`}>
       <SkillTip skill={skill} />
       <span className={styles.skill}>
         <span className={styles.skillName} title={`${L('En inglés', 'In Spanish')}: ${skillNameEn(skill.name)}`}>
@@ -71,7 +71,7 @@ function Row({ row, showPower }: { row: SkillCardRow; showPower?: boolean }) {
             <Link
               key={`${c.persona.id}-${c.alarm}`}
               to={personaLink(c.persona)}
-              className={`${styles.card} ${c.alarm ? styles.cardAlarm : styles.cardNormal}`}
+              className={`${styles.card} ${c.alarm ? styles.cardAlarm : styles.cardNormal} skill-chip`}
               title={c.alarm ? L('Ejecutar con la Alarma de fusión activa', 'Execute with the Fusion Alarm active') : L('Ejecución normal', 'Normal execution')}
             >
               <svg width="14" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -231,7 +231,8 @@ export default function SkillCards() {
               title={ELEMENTS[id].name}
               aria-label={ELEMENTS[id].name}
               aria-pressed={element === id}
-              className={styles.elBtn}
+              className={`${styles.elBtn} el-tile`}
+              style={{ ['--e' as string]: ELEMENTS[id].color }}
               onClick={() => {
                 setElement(element === id ? null : id);
                 reset();

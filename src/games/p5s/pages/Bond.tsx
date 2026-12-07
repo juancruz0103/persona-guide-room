@@ -17,12 +17,12 @@ function groups(costs: number[]) {
 function Card({ s }: { s: BondSkill }) {
   const per = L(s.perLevelEs ?? '', s.perLevelEn ?? '');
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} bond-card`}>
       <h3 className={styles.name}>{L(s.nameEs, s.nameEn)}</h3>
       {!isEn() && <span className={styles.alt}>{s.nameEn}{s.official && <> · <span className={styles.official}>{L('Texto oficial', 'Official text')}</span></>}</span>}
       <p className={styles.desc}>{L(s.descEs, s.descEn)}</p>
       {per && <p className={styles.desc}>{L('Cada nivel', 'Each level')}: <strong>{per}</strong></p>}
-      <div className={styles.levels} aria-label={L('Costo por nivel', 'Cost per level')}>
+      <div className={`${styles.levels} bond-levels`} aria-label={L('Costo por nivel', 'Cost per level')}>
         {s.costs.length
           ? groups(s.costs).map((g) => (
               <span key={g.from} className={styles.lv}>

@@ -41,7 +41,7 @@ function Row({ row }: { row: SkillCardRow }) {
         {exclusive ? (
           <span className={styles.exclTag}>{L('Exclusiva · no existe como skill card', 'Exclusive · it does not exist as a skill card')}</span>
         ) : cafe ? (
-          <Link to={`/p4g/calculadora/persona/${cafe.id}`} className={`${styles.card} ${styles.cardNormal}`} title={L('Equipala y andá a la Cafetería Chagall', 'Equip it and visit Cafe Chagall')}>
+          <Link to={`/p4g/calculadora/persona/${cafe.id}`} className={`${styles.card} ${styles.cardNormal} deck-card`} title={L('Equipala y andá a la Cafetería Chagall', 'Equip it and visit Cafe Chagall')}>
             {CARD}
             {personaName(cafe)}
           </Link>

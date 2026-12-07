@@ -22,13 +22,13 @@ export function CalculatorHeader() {
     <section className={styles.band}>
       <div className={`container ${styles.inner}`}>
         <h1 className={styles.title}>{L('Calculadora de Personas', 'Persona Calculator')}</h1>
-        <nav className={styles.tabs} aria-label={L('Secciones de la calculadora', 'Calculator sections')}>
+        <nav className={`${styles.tabs} calc-tabs`} aria-label={L('Secciones de la calculadora', 'Calculator sections')}>
           {TABS().map((t) => (
             <Link
               key={t.id}
               to={t.to}
               aria-current={active === t.id ? 'page' : undefined}
-              className={`btn ${active === t.id ? 'btn--dark' : 'btn--light'} ${styles.tab}`}
+              className={`btn ${active === t.id ? 'btn--dark is-active' : 'btn--light'} ${styles.tab} calc-tab`}
             >
               {t.label}
             </Link>

@@ -94,7 +94,7 @@ export default function Classes() {
                   <p className={styles.q}>“{text(q.q, q.qEn)}”</p>
                   <ul className={styles.opts}>
                     {q.opts.map((o, n) => (
-                      <li key={n} className={n === q.answer ? styles.right : ''}>
+                      <li key={n} className={n === q.answer ? `${styles.right} chalk-right` : ''}>
                         <span>{noText ? L(`Opción ${n + 1}`, `Option ${n + 1}`) : text(o, q.optsEn[n])}</span>
                         {n === q.answer && <b>{L('Correcta', 'Correct')}</b>}
                       </li>

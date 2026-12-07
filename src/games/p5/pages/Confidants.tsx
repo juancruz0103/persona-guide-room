@@ -101,17 +101,17 @@ export default function Confidants() {
 
         {group !== 'normal' && (
           <section className={styles.legend} aria-label={L('Tipos de confidente especial', 'Special confidant types')}>
-            <div className={styles.legendCard}>
+            <div className={`${styles.legendCard} peel`}>
               <span className={styles.legendTitle}>{L('Automático por la historia', 'Automatic with the story')}</span>
               <span>{L('Sube solo al avanzar la trama. No hay respuestas que elegir: la ficha muestra cuándo sube cada rango y qué desbloquea.', 'It ranks up by itself as the story advances. There are no answers to choose: the profile shows when each rank goes up and what it unlocks.')}</span>
               <span className={styles.legendWho}>Igor · Morgana · Goro Akechi · Sae Niijima</span>
             </div>
-            <div className={styles.legendCard}>
+            <div className={`${styles.legendCard} peel`}>
               <span className={styles.legendTitle}>{L('Pedidos de fusión', 'Fusion requests')}</span>
               <span>{L('Cada rango pide una Persona con una skill concreta. La ficha muestra el pedido y la recompensa.', 'Each rank asks for a Persona with a specific skill. The profile shows the request and the reward.')}</span>
               <span className={styles.legendWho}>{L('Caroline y Justine', 'Caroline and Justine')}</span>
             </div>
-            <div className={`${styles.legendCard} ${styles.legendPlain}`}>
+            <div className={`${styles.legendCard} ${styles.legendPlain} peel`}>
               <span className={styles.legendTitle}>{L('Normal con reglas extra', 'Normal with extra rules')}</span>
               <span>{L('Tienen respuestas como cualquiera, pero además un rango bloqueado, días fijos o misiones de Mementos.', 'They have answers like any other, but also a locked rank, fixed days or Mementos requests.')}</span>
               <span className={styles.legendWho}>Sojiro · Kawakami · Mishima · Yoshida · Chihaya · Oda</span>
@@ -129,7 +129,7 @@ export default function Confidants() {
             const special = isSpecial(c.kind);
             return (
               <li key={c.id}>
-                <Link to={`/p5/confidentes/${c.id}`} className={`${styles.card} ${special ? styles.cardSpecial : ''}`}>
+                <Link to={`/p5/confidentes/${c.id}`} className={`${styles.card} ${special ? styles.cardSpecial : ''} peel`}>
                   <ImagePlaceholder
                     className={styles.portrait}
                     src={confidantImage(c.id)}

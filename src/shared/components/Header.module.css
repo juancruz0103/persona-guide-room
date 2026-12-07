@@ -52,6 +52,22 @@
 .burgerOpen {
   background: var(--c-primary);
 }
+/* S3: barras que se acomodan (al pasar el cursor) y forman una X (al abrir) */
+.burger span {
+  transition: transform 0.25s var(--ease), width 0.25s var(--ease), opacity 0.2s;
+}
+.burger:hover span:nth-child(2) {
+  transform: translateX(5px) skewX(-20deg);
+}
+.burgerOpen span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+}
+.burgerOpen span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
 
 .logo {
   display: flex;
@@ -60,6 +76,10 @@
   text-decoration: none;
 }
 .logoMark {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease);
   background: var(--c-primary);
   color: var(--c-on-primary);
   font-family: var(--f-display);
@@ -67,6 +87,26 @@
   padding: 2px 12px;
   transform: skewX(-12deg);
 }
+/* S2: el logo se inclina más y lo cruza un destello */
+.logoMark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.logo:hover .logoMark {
+  transform: skewX(-18deg) scale(1.06);
+}
+.logo:hover .logoMark::after {
+  transform: translateX(120%);
+  transition: transform 0.6s ease-out;
+}
+.logoMark > span {
+  position: relative;
+}
+
 .logoText {
   font-family: var(--f-display);
   font-size: 22px;
@@ -76,8 +116,25 @@
 }
 
 .nav {
+  position: relative;
   display: flex;
   gap: 26px;
+}
+/* S1: línea que sigue al cursor. Quieta es igual al subrayado del ítem activo. */
+.navBar {
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  background: var(--c-active, var(--c-accent));
+  opacity: 0;
+  pointer-events: none;
+  transition: left 0.3s var(--ease), width 0.3s var(--ease), opacity 0.2s;
+}
+.navHover .navBar {
+  opacity: 1;
+}
+.nav.navHover .link {
+  border-color: transparent;
 }
 
 .link {

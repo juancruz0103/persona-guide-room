@@ -14,7 +14,7 @@ export function BackButton({ fallback, label = L('Volver', 'Back'), className }:
       className={className ?? 'label back-btn'}
       onClick={() => (canGoBack ? navigate(-1) : navigate(fallback))}
     >
-      ← {label}
+      <span className="back-arrow" aria-hidden="true">←</span> {label}
     </button>
   );
 }

@@ -15,8 +15,8 @@ export function PersonaCard({ persona }: { persona: Persona }) {
     <span className="tag tag--special">{L('Especial', 'Special')}</span>
   ) : null;
   return (
-    <Link to={`/p5t/calculadora/persona/${persona.id}`} className={styles.card}>
-      <ImagePlaceholder className={`${styles.image} ${art.art}`} src={img}
+    <Link to={`/p5t/calculadora/persona/${persona.id}`} className={`${styles.card} pcard`}>
+      <ImagePlaceholder className={`${styles.image} ${art.art} pcard-img`} src={img}
         label={img ? personaName(persona) : L('Imagen de Persona', 'Persona image')} badge={badge} />
       <div className={styles.body}>
         <span className={styles.name}>{personaName(persona)}</span>

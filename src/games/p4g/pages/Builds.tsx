@@ -91,7 +91,7 @@ export function BuildCard({ build: b }: { build: Build }) {
   const p = getPersona(b.persona_id);
   const img = personaImage(b.persona_id, 'side');
   return (
-    <Link to={`/p4g/builds/${b.id}`} className={styles.card}>
+    <Link to={`/p4g/builds/${b.id}`} className={`${styles.card} build-card`}>
       {img ? (
         <img loading="lazy" decoding="async" src={img} alt="" className={`${styles.cardImg} p4g-art`} style={{ objectFit: 'contain' }} />
       ) : (

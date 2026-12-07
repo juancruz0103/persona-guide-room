@@ -107,7 +107,7 @@ export default function Forecast() {
             <Fragment key={`${d.month}-${d.day}`}>
               {(i === 0 || list[i - 1].month !== d.month) && <h2 className={styles.monthHead}>{months[d.month]}</h2>}
               <article className={styles.row} data-open={!d.condition}>
-                <div className={styles.date}>
+                <div className={`${styles.date} cal-page`}>
                   <span className={styles.day}>{d.day}</span>
                   <span className={styles.month}>{months[d.month].slice(0, 3)}</span>
                 </div>

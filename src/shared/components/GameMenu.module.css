@@ -12,13 +12,28 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: drop 0.22s var(--ease);
+  animation: menuIn 0.32s var(--ease);
 }
 
-@keyframes drop {
+/* S4: el panel entra en diagonal y los juegos aparecen uno detrás de otro */
+@keyframes menuIn {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateX(-24px);
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+.list li {
+  animation: menuItem 0.3s var(--ease) both;
+  animation-delay: calc(0.05s + var(--i, 0) * 0.04s);
+}
+@keyframes menuItem {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
   }
 }
 
@@ -42,6 +57,31 @@
   color: #8a8a84;
   text-decoration: none;
   clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%);
+}
+
+/* S4: al pasar el cursor, el color del juego se estira por todo el renglón */
+.item {
+  position: relative;
+  transition: color 0.2s;
+}
+.item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: var(--sw);
+  opacity: 0.9;
+  transition: width 0.3s var(--ease);
+}
+.item > * {
+  position: relative;
+}
+a.item:not(.current):hover::before {
+  width: 100%;
+}
+a.item:not(.current):hover {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 .current {

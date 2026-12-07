@@ -15,6 +15,9 @@ export function LanguageButton() {
   const lang = useLang();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  // S12: el giro solo se ve cuando el idioma cambia, no al cargar la página
+  const first = useRef(lang);
+  const changed = first.current !== lang;
 
   useEffect(() => {
     if (!open) return;
@@ -45,7 +48,7 @@ export function LanguageButton() {
           <path d="M2.5 12h19" />
           <path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z" />
         </svg>
-        {lang.toUpperCase()}
+        <span key={lang} className={changed ? styles.flip : undefined}>{lang.toUpperCase()}</span>
       </button>
       {open && (
         <ul className={styles.menu}>

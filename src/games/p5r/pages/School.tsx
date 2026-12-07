@@ -137,7 +137,7 @@ export default function School() {
                   <p className={styles.topic}>{tr(q.topic)}</p>
                   <div className={styles.answer}>
                     <span className={styles.answerLabel}>{L('Respuesta', 'Answer')}</span>
-                    <span className={styles.answerText}>{tr(q.answer)}</span>
+                    <span className={`${styles.answerText} answer-stamp`}>{tr(q.answer)}</span>
                   </div>
                   {q.note && <p className={styles.note}>{tr(q.note)}</p>}
                 </div>

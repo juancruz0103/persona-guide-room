@@ -42,7 +42,7 @@ export default function Technical() {
         </p>
         <ul className={styles.icons}>
           {ALL_ICONS.map((el) => (
-            <li key={el} className={styles.icon} style={{ borderBottomColor: ELEMENTS[el].color }}>
+            <li key={el} className={`${styles.icon} el-tile`} style={{ borderBottomColor: ELEMENTS[el].color, ['--e' as string]: ELEMENTS[el].color }}>
               <ElementIcon element={el} size={48} />
               <span className="label">{ELEMENTS[el].name}</span>
             </li>

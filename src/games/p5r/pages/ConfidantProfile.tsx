@@ -449,7 +449,7 @@ export default function ConfidantProfile() {
               type="button"
               aria-pressed={n === sel}
               onClick={() => setSel(n)}
-              className={`${styles.rankBtn} ${n === sel ? styles.rankSel : ''} ${tracking && n <= reached ? styles.rankDone : ''}`}
+              className={`${styles.rankBtn} ${n === sel ? styles.rankSel : ''} ${tracking && n <= reached ? styles.rankDone : ''} rank-btn`}
             >
               {n}
             </button>

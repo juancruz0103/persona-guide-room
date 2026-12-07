@@ -18,9 +18,9 @@ export function PersonaCard({ persona }: { persona: Persona }) {
     <span className="tag tag--special">{L('Especial', 'Special')}</span>
   ) : null;
   return (
-    <Link to={`/p5s/calculadora/persona/${persona.id}`} className={styles.card}>
-      <SpoilerCover active={!!persona.spoiler} className={styles.image} label={L('Spoiler · tocá para ver', 'Spoiler · tap to see')}>
-        <ImagePlaceholder className={styles.image} src={img} focus={personaCardFocus(persona.id)}
+    <Link to={`/p5s/calculadora/persona/${persona.id}`} className={`${styles.card} pcard`}>
+      <SpoilerCover active={!!persona.spoiler} className={`${styles.image}`} label={L('Spoiler · tocá para ver', 'Spoiler · tap to see')}>
+        <ImagePlaceholder className={`${styles.image} pcard-img`} src={img} focus={personaCardFocus(persona.id)}
           label={img ? personaName(persona) : L('Imagen de Persona', 'Persona image')} corner={arcana.numeral} badge={badge} />
       </SpoilerCover>
       <div className={styles.body}>
