@@ -6,3 +6,6 @@ const IMAGES = import.meta.glob('../assets/links/*.webp', { eager: true, query: 
 
 export const linkImage = (id: string): string | undefined =>
   Object.entries(IMAGES).find(([p]) => p.endsWith(`/${id}.webp`))?.[1];
+
+/** Ilustraciones de cuerpo entero con fondo (no recortes): se muestran llenando el marco. */
+export const isFullArt = (id: string) => id === 'judgement';
