@@ -50,3 +50,8 @@
 .about:hover .arrow {
   transform: translateX(7px);
 }
+
+/* P3R: la letra blanca sobre el celeste no se leía (2.5:1); con el celeste fuerte llega a 3.9:1 */
+:global([data-game='p3r']) .about:not(:hover) {
+  background: var(--c-primary-strong);
+}

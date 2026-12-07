@@ -151,6 +151,10 @@ h3 {
   background: var(--c-primary);
   color: var(--c-on-primary);
 }
+/* P4G: el dorado de siempre no alcanzaba para letra chica blanca (3.9:1); un tono más oscuro da 5.7:1 */
+[data-game='p4g'] .tag--special {
+  background: var(--c-primary-strong);
+}
 .tag--party {
   background: var(--c-ink-bg, var(--c-ink));
   color: var(--c-text);
