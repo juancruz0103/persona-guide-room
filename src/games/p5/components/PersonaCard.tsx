@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ImagePlaceholder } from '../../../shared/components/ImagePlaceholder';
-import { personaCardFocus, personaImage } from '../../p5r/services/images';
+import { personaCardFocus, personaImage, personaThumb } from '../../p5r/services/images';
 import type { Persona } from '../../p5r/types';
 import { getArcana } from '../../p5r/data/arcana';
 import { PARTY_OWNER, isSpoilerStage } from '../../p5r/data/party';
@@ -28,6 +28,7 @@ export function PersonaCard({ persona }: { persona: Persona }) {
         <ImagePlaceholder
           className={`${styles.image} pcard-img`}
           src={personaImage(persona.id, 'side')}
+          thumb={personaThumb(persona.id)}
           focus={personaCardFocus(persona.id)}
           label={personaImage(persona.id, 'side') ? personaName(persona) : L('Imagen de Persona', 'Persona image')}
           corner={arcana.numeral}

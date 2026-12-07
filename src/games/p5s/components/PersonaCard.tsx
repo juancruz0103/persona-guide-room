@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ImagePlaceholder } from '../../../shared/components/ImagePlaceholder';
 import { personaCardFocus } from '../../p5r/services/images';
-import { personaImage } from '../services/images';
+import { personaImage, personaThumb } from '../services/images';
 import { getArcana } from '../data/arcana';
 import { PARTY_OWNER, personaName } from '../services/personas';
 import type { Persona } from '../types';
@@ -20,7 +20,7 @@ export function PersonaCard({ persona }: { persona: Persona }) {
   return (
     <Link to={`/p5s/calculadora/persona/${persona.id}`} className={`${styles.card} pcard`}>
       <SpoilerCover active={!!persona.spoiler} className={`${styles.image}`} label={L('Spoiler · tocá para ver', 'Spoiler · tap to see')}>
-        <ImagePlaceholder className={`${styles.image} pcard-img`} src={img} focus={personaCardFocus(persona.id)}
+        <ImagePlaceholder className={`${styles.image} pcard-img`} src={img} thumb={personaThumb(persona.id)} focus={personaCardFocus(persona.id)}
           label={img ? personaName(persona) : L('Imagen de Persona', 'Persona image')} corner={arcana.numeral} badge={badge} />
       </SpoilerCover>
       <div className={styles.body}>

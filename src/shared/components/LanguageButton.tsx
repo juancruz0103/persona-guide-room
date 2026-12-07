@@ -40,7 +40,7 @@ export function LanguageButton() {
         className={styles.button}
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label={L('Idioma: Español. Cambiar idioma', 'Language: English. Change language')}
+        aria-label={L('ES · Idioma: Español. Cambiar idioma', 'EN · Language: English. Change language')}
         onClick={() => setOpen((v) => !v)}
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

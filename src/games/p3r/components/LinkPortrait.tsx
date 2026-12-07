@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { SpoilerCover } from '../../p5r/components/SpoilerCover';
-import { linkImage } from '../data/linkImages';
-import type { ArcanaId } from '../types';
-import styles from './LinkPortrait.module.css';
-import { L } from '../../../i18n';
+import { useState } from "react";
+import { SpoilerCover } from "../../p5r/components/SpoilerCover";
+import { linkImage, linkThumb } from "../data/linkImages";
+import type { ArcanaId } from "../types";
+import styles from "./LinkPortrait.module.css";
+import { L } from "../../../i18n";
 
 /** Vínculos que suben solos con la historia y cuyo personaje es spoiler. */
-const SPOILER_LINKS: ArcanaId[] = ['judgement'];
+const SPOILER_LINKS: ArcanaId[] = ["judgement"];
 
 /**
  * Ilustración oficial del vínculo.
@@ -14,22 +14,56 @@ const SPOILER_LINKS: ArcanaId[] = ['judgement'];
  *   collage completo (spoiler: aparecen miembros que se suman más adelante).
  * - Juicio: tapado con spoiler.
  */
-export function LinkPortrait({ arcana, alt, className, compact }: { arcana: ArcanaId; alt: string; className?: string; compact?: boolean }) {
+export function LinkPortrait({
+  arcana,
+  alt,
+  className,
+  compact,
+}: {
+  arcana: ArcanaId;
+  alt: string;
+  className?: string;
+  compact?: boolean;
+}) {
   const [full, setFull] = useState(false);
-  const src = arcana === 'fool' ? linkImage('fool', full ? 6 : 1) : linkImage(arcana);
+  const src =
+    arcana === "fool" ? linkImage("fool", full ? 6 : 1) : linkImage(arcana);
   if (!src) return null;
+  // En la lista (compact) se usa la miniatura cuando alcanza; la grande queda para pantallas densas y la ficha.
+  const thumb = compact ? linkThumb(arcana) : undefined;
   const img = (
-    <div className={`${styles.box} ${className ?? ''}`}>
-      <img src={src} alt={alt} className={styles.img} loading="lazy" decoding="async" />
-      {arcana === 'fool' && !compact && (
-        <button type="button" className={styles.corner} onClick={() => setFull((f) => !f)} aria-pressed={full}>
-          {full ? L('Ver primera versión', 'Show first version') : L('Ver completa · spoiler', 'Show full · spoiler')}
+    <div className={`${styles.box} ${className ?? ""}`}>
+      <img
+        src={thumb ?? src}
+        srcSet={thumb ? `${thumb} 400w, ${src} 800w` : undefined}
+        sizes={thumb ? "(max-width: 600px) 50vw, 200px" : undefined}
+        alt={alt}
+        className={styles.img}
+        loading="lazy"
+        decoding="async"
+      />
+      {arcana === "fool" && !compact && (
+        <button
+          type="button"
+          className={styles.corner}
+          onClick={() => setFull((f) => !f)}
+          aria-pressed={full}
+        >
+          {full
+            ? L("Ver primera versión", "Show first version")
+            : L("Ver completa · spoiler", "Show full · spoiler")}
         </button>
       )}
     </div>
   );
   return SPOILER_LINKS.includes(arcana) ? (
-    <SpoilerCover active className={className} label={L('Spoiler · tocá para ver', 'Spoiler · tap to see')}>{img}</SpoilerCover>
+    <SpoilerCover
+      active
+      className={className}
+      label={L("Spoiler · tocá para ver", "Spoiler · tap to see")}
+    >
+      {img}
+    </SpoilerCover>
   ) : (
     img
   );
