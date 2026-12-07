@@ -227,3 +227,7 @@ export function rankRewards(l: LinkMeta, rank: number): Reward[] {
   if (l.fighter && FIGHTER_ABILITIES[rank]) out.push({ type: 'ability', text: FIGHTER_ABILITIES[rank] });
   return out.concat(l.rewards?.[rank] ?? []);
 }
+
+/** Lista de vínculos y su id de progreso (livianos: la página de la lista no necesita los diálogos). */
+export const getAllLinks = (): LinkMeta[] => LINKS;
+export const progressId = (id: string) => `p4r-${id}`;
