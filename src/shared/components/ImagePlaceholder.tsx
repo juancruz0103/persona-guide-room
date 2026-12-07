@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
-import styles from "./ImagePlaceholder.module.css";
+import type { ReactNode } from 'react';
+import styles from './ImagePlaceholder.module.css';
 
 interface Props {
   /** Texto que explica qué imagen va ahí */
   label: string;
   hint?: string;
-  icon?: "image" | "person";
+  icon?: 'image' | 'person';
   /** Esquinas superiores: número de Arcana y una etiqueta (DLC, Especial...) */
   corner?: ReactNode;
   badge?: ReactNode;
@@ -23,28 +23,15 @@ interface Props {
  * Marca el lugar donde irá una imagen oficial o ilustración.
  * Cuando haya imagen, este componente se reemplaza por <img> sin tocar el layout.
  */
-export function ImagePlaceholder({
-  label,
-  hint,
-  icon = "image",
-  corner,
-  badge,
-  className,
-  src,
-  focus,
-  thumb,
-  sizes,
-}: Props) {
+export function ImagePlaceholder({ label, hint, icon = 'image', corner, badge, className, src, focus, thumb, sizes }: Props) {
   if (src)
     return (
-      <div className={`${styles.box} ${styles.withImage} ${className ?? ""}`}>
+      <div className={`${styles.box} ${styles.withImage} ${className ?? ''}`}>
         <img
           className={styles.img}
           src={thumb ?? src}
           srcSet={thumb ? `${thumb} 400w, ${src} 800w` : undefined}
-          sizes={
-            thumb ? (sizes ?? "(max-width: 600px) 50vw, 260px") : undefined
-          }
+          sizes={thumb ? (sizes ?? '(max-width: 600px) 50vw, 260px') : undefined}
           alt={label}
           loading="lazy"
           decoding="async"
@@ -55,12 +42,8 @@ export function ImagePlaceholder({
       </div>
     );
   return (
-    <div
-      className={`img-stripes ${styles.box} ${className ?? ""}`}
-      role="img"
-      aria-label={label}
-    >
-      {icon === "image" ? (
+    <div className={`img-stripes ${styles.box} ${className ?? ''}`} role="img" aria-label={label}>
+      {icon === 'image' ? (
         <svg
           className={styles.icon}
           viewBox="0 0 24 24"
@@ -76,15 +59,7 @@ export function ImagePlaceholder({
           <path d="M21 16l-5-5-9 9" />
         </svg>
       ) : (
-        <svg
-          className={styles.icon}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          aria-hidden="true"
-        >
+        <svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
         </svg>

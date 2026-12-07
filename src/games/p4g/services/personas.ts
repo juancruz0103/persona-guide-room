@@ -2,24 +2,13 @@ import { P4G_PERSONAS } from '../fusion';
 import type { ArcanaId, Persona } from '../types';
 import { personaName } from './text';
 import { ARCANAS } from '../data/arcana';
+import type { CatalogFilters } from './catalogFilters';
+export * from './catalogFilters';
 
 export const getAllPersonas = (): Persona[] => P4G_PERSONAS;
 export const getPersona = (id: string) => P4G_PERSONAS.find((p) => p.id === id);
 export const getPersonaByName = (name: string) => P4G_PERSONAS.find((p) => p.name === name);
 
-export interface CatalogFilters {
-  query: string;
-  arcanas: ArcanaId[];
-  minLevel: number;
-  maxLevel: number;
-  party: 'all' | 'only' | 'none';
-  /** Mostrar las evoluciones de los compañeros (spoiler) */
-  evolved: boolean;
-  sort: 'level-asc' | 'level-desc' | 'name-asc' | 'arcana';
-}
-export const DEFAULT_FILTERS: CatalogFilters = {
-  query: '', arcanas: [], minLevel: 1, maxLevel: 99, party: 'all', evolved: false, sort: 'arcana',
-};
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const arcanaIndex = (id: ArcanaId) => ARCANAS.findIndex((a) => a.id === id);

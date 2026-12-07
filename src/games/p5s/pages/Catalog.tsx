@@ -1,18 +1,16 @@
-import { useMemo } from 'react';
+import { Suspense, lazy } from 'react';
 import { useSessionState } from '../../../shared/hooks/useSessionState';
 import { CalcHeader } from '../components/CalcHeader';
-import { PersonaCard } from '../components/PersonaCard';
 import { ARCANAS } from '../data/arcana';
 import type { ArcanaId } from '../types';
-import { DEFAULT_FILTERS, filterPersonas, getAllPersonas, type CatalogFilters } from '../services/personas';
+import { DEFAULT_FILTERS, type CatalogFilters } from '../services/catalogFilters';
 import styles from '../../p5r/pages/Catalog.module.css';
 import { L } from '../../../i18n';
 
+const CatalogResults = lazy(() => import('./CatalogResults'));
+
 export default function Catalog() {
   const [f, setF] = useSessionState<CatalogFilters>('p5s.catalog.filters', DEFAULT_FILTERS);
-  const all = getAllPersonas();
-  const list = useMemo(() => filterPersonas(all, f), [all, f]);
-  const used = new Set(all.map((p) => p.arcana));
   const set = <K extends keyof CatalogFilters>(k: K, v: CatalogFilters[K]) => setF((p) => ({ ...p, [k]: v }));
   const toggleArcana = (id: ArcanaId) => set('arcanas', f.arcanas.includes(id) ? f.arcanas.filter((a) => a !== id) : [...f.arcanas, id]);
   const clamp = (v: string) => Math.min(99, Math.max(1, Number(v) || 1));
@@ -34,7 +32,7 @@ export default function Catalog() {
           <fieldset className={styles.group}>
             <legend className="label label-accent">Arcana</legend>
             <div className={styles.chips}>
-              {ARCANAS.filter((a) => used.has(a.id)).map((a) => (
+              {ARCANAS.map((a) => (
                 <button key={a.id} type="button" aria-pressed={f.arcanas.includes(a.id)} onClick={() => toggleArcana(a.id)}
                   className={`${styles.chip} ${f.arcanas.includes(a.id) ? styles.chipOn : ''}`}>{a.name}</button>
               ))}
@@ -66,25 +64,18 @@ export default function Catalog() {
             </label>
           </fieldset>
         </aside>
-        <section className={styles.results} aria-live="polite">
-          <div className={styles.toolbar}>
-            <span>{L('Mostrando', 'Showing')} <strong>{list.length}</strong> Personas</span>
-            <label className={styles.sort}>
-              {L('Ordenar por', 'Sort by')}
-              <select value={f.sort} onChange={(e) => set('sort', e.target.value as CatalogFilters['sort'])} className={styles.input}>
-                <option value="arcana">Arcana</option>
-                <option value="level-asc">{L('Nivel (menor a mayor)', 'Level (low to high)')}</option>
-                <option value="level-desc">{L('Nivel (mayor a menor)', 'Level (high to low)')}</option>
-                <option value="name-asc">{L('Nombre (A–Z)', 'Name (A–Z)')}</option>
-              </select>
-            </label>
-          </div>
-          {list.length ? (
-            <div className={styles.grid}>{list.map((p) => <PersonaCard key={p.id} persona={p} />)}</div>
-          ) : (
-            <p className="pending">{L('No hay Personas con esos filtros.', 'No Personas match those filters.')}</p>
-          )}
-        </section>
+        <Suspense
+          fallback={
+            <section className={styles.results} aria-busy="true">
+              <div className={styles.toolbar}>
+                <span>{L('Cargando Personas…', 'Loading Personas…')}</span>
+              </div>
+              <div style={{ minHeight: '70vh' }} />
+            </section>
+          }
+        >
+          <CatalogResults f={f} set={set} />
+        </Suspense>
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Navigate, Outlet, useParams } from 'react-router-dom';
 import { getGame } from '../core/games';
 import { Header } from '../shared/components/Header';
@@ -23,7 +23,10 @@ export function GameLayout() {
       <a href="#contenido" className="sr-only">{L('Saltar al contenido', 'Skip to content')}</a>
       <Header game={game} />
       <main id="contenido">
-        <Outlet />
+        {/* La carga de cada página queda dentro del layout: el header y el footer no desaparecen mientras baja. */}
+        <Suspense fallback={<div className="container" style={{ padding: '64px 0', minHeight: '70vh' }}>{L('Cargando…', 'Loading…')}</div>}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </>

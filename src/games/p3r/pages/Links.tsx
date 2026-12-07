@@ -62,12 +62,12 @@ export default function Links() {
       </div>
 
       <ul className={styles.grid}>
-        {list.map(({ l, reached }) => {
+        {list.map(({ l, reached }, i) => {
           const a = getArcana(l.arcana);
           return (
             <li key={l.arcana}>
               <Link to={l.arcana} className={`${styles.card} portrait-card`}>
-                <LinkPortrait arcana={l.arcana} alt={L(l.who[0], l.who[1])} className={styles.photo} compact />
+                <LinkPortrait arcana={l.arcana} alt={L(l.who[0], l.who[1])} className={styles.photo} compact eager={i < 4} />
                 <div className={styles.body}>
                   <span className={styles.arc}>{a.numeral && `${a.numeral} · `}{a.name}</span>
                   <strong className={styles.who}>{l.spoiler ? L('Spoiler', 'Spoiler') : L(l.who[0], l.who[1])}</strong>
