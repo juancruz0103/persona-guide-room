@@ -116,6 +116,15 @@ a.item:not(.current):hover {
   color: var(--c-text);
 }
 
+/* Juego con secciones en preparación: se puede entrar y se destaca */
+.soon {
+  color: #fff;
+}
+.tagSoon {
+  color: #ffe600;
+  white-space: nowrap;
+}
+
 .note {
   margin: 0;
   font-size: 14px;

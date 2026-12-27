@@ -1,6 +1,6 @@
 import { Suspense, useEffect } from 'react';
-import { Navigate, Outlet, useParams } from 'react-router-dom';
-import { getGame } from '../core/games';
+import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
+import { getGame, isSectionOpen } from '../core/games';
 import { Header } from '../shared/components/Header';
 import { Footer } from '../shared/components/Footer';
 import { L } from '../i18n';
@@ -12,11 +12,13 @@ import { L } from '../i18n';
 export function GameLayout() {
   const { gameId } = useParams();
   const game = getGame(gameId);
+  const section = useLocation().pathname.split('/')[2];
   useEffect(() => {
     if (game) document.documentElement.dataset.game = game.id;
   }, [game]);
 
   if (!game || !game.available) return <Navigate to="/p5r" replace />;
+  if (!isSectionOpen(game, section)) return <Navigate to={`/${game.id}`} replace />;
 
   return (
     <>

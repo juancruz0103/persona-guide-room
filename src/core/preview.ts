@@ -1,12 +1,13 @@
 /**
  * Vista previa de secciones que todavía no se publican (por ahora, Persona 4 Revival).
  *
- * La sección está en el código pero no aparece en la web publicada: solo se ve
+ * En la web publicada, Revival muestra la página «Muy pronto». Las secciones en preparación solo se ven
  * - mientras se desarrolla (npm run dev), o
  * - en un navegador donde se activó a mano, abriendo la web con `?preview=p4r`
  *   (se recuerda en ese navegador; `?preview=off` lo apaga).
  *
- * El día del lanzamiento: borrar este archivo y sacar la condición en src/core/games.ts.
+ * Para abrir una sección ya comprobada: sumarla a P4R_READY en src/games/p4r/config.ts.
+ * Cuando estén todas abiertas, borrar este archivo.
  */
 const KEY = 'pgr.preview';
 

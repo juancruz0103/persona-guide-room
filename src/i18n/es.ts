@@ -20,7 +20,8 @@ export const es = {
     title: 'Elegí el juego',
     current: 'Actual',
     soon: 'Próximamente',
-    note: 'A futuro, cada juego cambia la paleta completa de la web (el cuadradito muestra su color principal).',
+    verySoon: 'Muy pronto',
+    note: 'Cada juego cambia la paleta completa de la web (el cuadradito muestra su color principal).',
   },
   footer: {
     disclaimer: 'Proyecto fan, no oficial. Persona es propiedad de ATLUS / SEGA.',
@@ -50,7 +51,8 @@ export const en: typeof es = {
     title: 'Choose the game',
     current: 'Current',
     soon: 'Coming soon',
-    note: 'In the future, each game changes the whole color palette of the site (the little square shows its main color).',
+    verySoon: 'Coming soon',
+    note: 'Each game changes the whole color palette of the site (the little square shows its main color).',
   },
   footer: {
     disclaimer: 'Unofficial fan project. Persona is property of ATLUS / SEGA.',

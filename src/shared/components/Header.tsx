@@ -4,6 +4,7 @@ import { requestWipe } from './PageWipe';
 
 /** Sección principal de una ruta: /juego o /juego/seccion. */
 const sectionOf = (path: string) => path.split('/').slice(0, 3).join('/');
+import { isSectionOpen } from '../../core/games';
 import type { GameInfo } from '../../core/types';
 import { t } from '../../i18n/es';
 import { L } from '../../i18n';
@@ -63,7 +64,7 @@ export function Header({ game }: Props) {
   ].filter((l) => {
     if (l.end) return true;
     // P4G y los juegos nuevos muestran solo las secciones que ya tienen.
-    if (game.id !== 'p5r' && game.id !== 'p3r') return game.tools.some((t) => l.to.endsWith(`/${t.path}`));
+    if (game.id !== 'p5r' && game.id !== 'p3r') return game.tools.some((t) => l.to.endsWith(`/${t.path}`) && isSectionOpen(game, t.path));
     if (l.to.endsWith('/ladrones')) return false; // solo existe en Tactica
     return l.to.endsWith('/vinculos') ? game.id === 'p3r' : game.id === 'p5r' || l.to.endsWith('/calculadora') || l.to.endsWith('/clases') || l.to.endsWith('/builds');
   });

@@ -5,8 +5,14 @@ import { HOME_STATS } from '../../../core/homeStats';
 import styles from '../../p5r/pages/Home.module.css';
 import { L } from '../../../i18n';
 import { PreviewBanner } from '../components/PreviewBanner';
+import { ComingSoon } from '../components/ComingSoon';
 
+/** Portada de Revival: «Muy pronto» mientras falte abrir alguna sección. */
 export default function Home() {
+  return p4rGame.soon ? <ComingSoon /> : <FullHome />;
+}
+
+function FullHome() {
   return (
     <>
       <PreviewBanner />

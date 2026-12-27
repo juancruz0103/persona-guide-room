@@ -13,6 +13,8 @@ export interface GameTool {
   path: string;
   title: string;
   description: string;
+  /** false = todavía en preparación: no sale en el menú y su ruta vuelve a la portada del juego */
+  ready?: boolean;
 }
 
 export interface GameInfo {
@@ -23,4 +25,6 @@ export interface GameInfo {
   /** Color principal, se muestra en el menú de juegos */
   swatch: string;
   tools: GameTool[];
+  /** Le falta abrir alguna sección: el menú de juegos muestra «Muy pronto» */
+  soon?: boolean;
 }

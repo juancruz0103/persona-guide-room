@@ -1,7 +1,8 @@
 # Persona 4 Revival · plan para el día del lanzamiento (18/2/2027)
 
-La sección ya está armada en `src/games/p4r` (copia de Golden, colores de Revival) pero **no se publica**:
-solo aparece con `npm run dev` o abriendo la web con `?preview=p4r` (se apaga con `?preview=off`).
+La sección ya está armada en `src/games/p4r` (copia de Golden, colores de Revival). En la web se ve la página
+**«Muy pronto»** (`components/ComingSoon.tsx`) y las rutas de las secciones en preparación vuelven a ella.
+La versión completa solo aparece con `npm run dev` o abriendo la web con `?preview=p4r` (se apaga con `?preview=off`).
 Mientras tanto usa los datos de Golden como provisorios.
 
 ## Qué sabemos del juego
@@ -41,7 +42,7 @@ Mientras tanto usa los datos de Golden como provisorios.
    (guías de Game8, RPG Site, etc. y los textos exportados). Revisar el pronóstico y las skill cards: eran del Golden.
 
 5. **Publicar.**
-   - Borrar `src/core/preview.ts`, sacar la condición en `src/core/games.ts` y el aviso `PreviewBanner`.
+   - Sumar cada sección ya comprobada a `P4R_READY` (`src/games/p4r/config.ts`): pasa a «Disponible» y aparece en el menú.
+     Con las cuatro vuelve la portada completa. Ahí se borran `src/core/preview.ts`, `ComingSoon` y `PreviewBanner`.
    - Supabase: sumar `'p4r'` a `builds_game_check` (como se hizo con `'p5'`).
-   - `src/app/MyProfile.tsx`: favoritos `p4r:` y tarjeta de builds.
    - Actualizar `HOME_STATS.p4r` (el test avisa) y la imagen para redes (`public/og-saga.png`).

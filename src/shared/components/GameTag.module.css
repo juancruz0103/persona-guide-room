@@ -1,0 +1,13 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+.tag {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  padding: 2px 8px;
+  white-space: nowrap;
+}

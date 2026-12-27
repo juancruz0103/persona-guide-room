@@ -25,6 +25,7 @@ export function GameMenu({ id, current, onClose }: Props) {
                 {g.name}
               </span>
               {isCurrent && <span className={`tag ${styles.tagCurrent}`}>{t().gameMenu.current}</span>}
+              {g.soon && !isCurrent && <span className={`tag tag--outline ${styles.tagSoon}`}>{t().gameMenu.verySoon}</span>}
               {!g.available && <span className="tag tag--outline">{t().gameMenu.soon}</span>}
             </>
           );
@@ -34,7 +35,7 @@ export function GameMenu({ id, current, onClose }: Props) {
               {g.available ? (
                 <Link
                   to={`/${g.id}`}
-                  className={`${styles.item} ${isCurrent ? styles.current : ''}`}
+                  className={`${styles.item} ${isCurrent ? styles.current : g.soon ? styles.soon : ''}`}
                   aria-current={isCurrent ? 'true' : undefined}
                   onClick={onClose}
                 >

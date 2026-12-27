@@ -8,6 +8,7 @@ import { personaCardFocus, personaImage } from '../../p5r/services/images';
 import { PersonaSelect } from '../../p5r/components/PersonaSelect';
 import styles from '../../p5r/pages/Builds.module.css';
 import { L } from '../../../i18n';
+import { GameTag } from '../../../shared/components/GameTag';
 
 /** Guía de builds: lista de builds de la comunidad, filtrable por Persona final. */
 export default function Builds() {
@@ -87,7 +88,7 @@ export default function Builds() {
   );
 }
 
-export function BuildCard({ build: b }: { build: Build }) {
+export function BuildCard({ build: b, tag }: { build: Build; tag?: string }) {
   const p = getPersona(b.persona_id);
   const img = personaImage(b.persona_id, 'side');
   return (
@@ -98,7 +99,7 @@ export function BuildCard({ build: b }: { build: Build }) {
         <span className={styles.cardImg} />
       )}
       <span className={styles.cardBody}>
-        <span className={styles.cardPersona}>{p ? personaName(p) : b.persona_id}</span>
+        <GameTag tag={tag}><span className={styles.cardPersona}>{p ? personaName(p) : b.persona_id}</span></GameTag>
         <strong className={styles.cardTitle}>{b.title}</strong>
         <span className={styles.cardMeta}>
           {L('por', 'by')} {b.author?.username ?? L('anónimo', 'anonymous')} · {formatDate(b.created_at)}

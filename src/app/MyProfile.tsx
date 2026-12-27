@@ -14,6 +14,14 @@ import { linkImage as p4LinkImage } from '../games/p4g/data/linkImages';
 import { getArcana as getP4Arcana } from '../games/p4g/data/arcana';
 import { personaName as p4Name } from '../games/p4g/services/text';
 import { personaImage as p4Image } from '../games/p4g/services/images';
+import { getPersona as getP4RPersona } from '../games/p4r/services/personas';
+import { getAllLinks as getP4RLinks, progressId as p4rProgressId } from '../games/p4r/data/links';
+import { linkImage as p4rLinkImage } from '../games/p4r/data/linkImages';
+import { getArcana as getP4RArcana } from '../games/p4r/data/arcana';
+import { personaName as p4rName } from '../games/p4r/services/text';
+import { personaImage as p4rImage } from '../games/p4r/services/images';
+import { BuildCard as P4RBuildCard } from '../games/p4r/pages/Builds';
+import { getGame, isSectionOpen } from '../core/games';
 import { getPersona as getP5SPersona, personaName as p5sName } from '../games/p5s/services/personas';
 import { personaImage as p5sImage } from '../games/p5s/services/images';
 import { getPersona as getP5Persona } from '../games/p5/services/personas';
@@ -104,10 +112,18 @@ export default function MyProfile() {
     .map((r) => ({ ...r, link: getP4Link(r.confidant_id.slice(4)) }))
     .filter((r) => r.link)
     .sort((a, b) => (sort === 'least' ? a.rank - b.rank : b.rank - a.rank));
+  const p4rLinks = (progress ?? [])
+    .map((r) => ({ ...r, link: getP4RLinks().find((l) => p4rProgressId(l.id) === r.confidant_id) }))
+    .filter((r) => r.link)
+    .sort((a, b) => (sort === 'least' ? a.rank - b.rank : b.rank - a.rank));
   const p5sFavs = favorites.filter((id) => id.startsWith('p5s:')).map((id) => getP5SPersona(id.slice(4))).filter((p) => p !== undefined);
   const p5Favs = favorites.filter((id) => id.startsWith('p5:')).map((id) => getP5Persona(id.slice(3))).filter((p) => p !== undefined);
   const p5tFavs = favorites.filter((id) => id.startsWith('p5t:')).map((id) => getP5TPersona(id.slice(4))).filter((p) => p !== undefined);
   const p4gFavs = favorites.filter((id) => id.startsWith('p4g:')).map((id) => getP4Persona(id.slice(4))).filter((p) => p !== undefined);
+  const p4rFavs = favorites.filter((id) => id.startsWith('p4r:')).map((id) => getP4RPersona(id.slice(4))).filter((p) => p !== undefined);
+  // Si el juego todavía no abrió sus builds (Revival en preparación), «Crear una build» lleva a las de Royal.
+  const game = getGame(base.slice(1));
+  const buildsBase = game && isSectionOpen(game, 'builds') && game.tools.some((t) => t.path === 'builds') ? base : '/p5r';
   const p3rFavs = favorites.filter((id) => id.startsWith('p3r:')).map((id) => getP3Persona(id.slice(4))).filter((p) => p !== undefined);
 
   return (
@@ -138,7 +154,7 @@ export default function MyProfile() {
       {recovering && <NewPassword onDone={doneRecovering} />}
       <UsernameForm current={profile?.username ?? ''} onSaved={refreshProfile} />
 
-      {(confidants.length > 0 || links.length + p4Links.length === 0) && (
+      {(confidants.length > 0 || links.length + p4Links.length + p4rLinks.length === 0) && (
       <div className={styles.block}>
         <div className={styles.blockHead}>
           <h2 className={styles.h2}>{L('Mis confidentes · Persona 5 Royal', 'My confidants · Persona 5 Royal')}</h2>
@@ -279,9 +295,37 @@ export default function MyProfile() {
         </div>
       )}
 
+      {p4rLinks.length > 0 && (
+        <div className={styles.block}>
+          <h2 className={styles.h2}>{L('Vínculos en curso · Persona 4 Revival', 'Social Links in progress · Persona 4 Revival')}</h2>
+          <ul className={styles.confList}>
+            {p4rLinks.map(({ confidant_id, rank, link }) => {
+              const img = link!.spoiler ? undefined : p4rLinkImage(link!.id);
+              return (
+                <li key={confidant_id}>
+                  <Link to={`/p4r/vinculos/${link!.id}`} className={styles.conf}>
+                    {img ? <img loading="lazy" decoding="async" src={img} alt="" className={styles.confImg} style={{ objectPosition: 'top' }} /> : <span className={styles.confImg} />}
+                    <span className={styles.confText}>
+                      <strong>{link!.spoiler ? L('Spoiler', 'Spoiler') : L(link!.who[0], link!.who[1])}</strong>
+                      <span>{getP4RArcana(link!.arcana).name}</span>
+                    </span>
+                    <span className={styles.rank}>
+                      {rank >= 10 ? L('Rango MAX', 'Rank MAX') : `${L('Rango', 'Rank')} ${rank}`}
+                      <span className={styles.bar}>
+                        <i style={{ width: `${Math.min(rank, 10) * 10}%` }} />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
       <div className={styles.block}>
         <h2 className={styles.h2}>{L('Personas favoritas', 'Favorite Personas')}</h2>
-        {personas.length + p3rFavs.length + p4gFavs.length + p5sFavs.length + p5tFavs.length + p5Favs.length === 0 ? (
+        {personas.length + p3rFavs.length + p4gFavs.length + p4rFavs.length + p5sFavs.length + p5tFavs.length + p5Favs.length === 0 ? (
           <p className={styles.empty}>
             {L('Todavía no tenés favoritas. Tocá la estrella en el perfil de cualquier Persona del', 'No favorites yet. Tap the star on the profile of any Persona in the')}{' '}
             <Link to="/p5r/calculadora">{L('catálogo', 'catalog')}</Link>.
@@ -398,18 +442,38 @@ export default function MyProfile() {
             </ul>
           </>
         )}
+        {p4rFavs.length > 0 && (
+          <>
+            <h3 className={styles.h2} style={{ fontSize: 22, marginTop: 18 }}>Persona 4 Revival</h3>
+            <ul className={styles.favGrid}>
+              {p4rFavs.map((p) => (
+                <li key={p.id}>
+                  <Link to={`/p4r/calculadora/persona/${p.id}`} className={styles.fav}>
+                    {p4rImage(p.id) ? (
+                      <img loading="lazy" decoding="async" src={p4rImage(p.id)} alt="" className="p4g-art" style={{ objectFit: 'contain', padding: 6 }} />
+                    ) : (
+                      <span className={styles.favEmpty} />
+                    )}
+                    <span className={styles.favName}>{p4rName(p)}</span>
+                    <span className={styles.favLvl}>{L('Nv', 'Lv')} {p.level}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
       <div className={styles.block}>
         <h2 className={styles.h2}>{L('Mis builds', 'My builds')}</h2>
         {builds.length === 0 ? (
           <p className={styles.empty}>
-            {L('Todavía no publicaste ninguna.', 'You have not published any yet.')} <Link to={`${base}/builds/nueva`}>{L('Crear una build', 'Create a build')}</Link>.
+            {L('Todavía no publicaste ninguna.', 'You have not published any yet.')} <Link to={`${buildsBase}/builds/nueva`}>{L('Crear una build', 'Create a build')}</Link>.
           </p>
         ) : (
           <ul className={styles.favGrid} style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
             {builds.map((b) => (
               <li key={b.id}>
-                {b.game === 'p3r' ? <P3BuildCard build={b} /> : b.game === 'p4g' ? <P4BuildCard build={b} /> : b.game === 'p5s' ? <P5SBuildCard build={b} /> : b.game === 'p5' ? <P5OBuildCard build={b} /> : <BuildCard build={b} />}
+                <ProfileBuildCard build={b} />
               </li>
             ))}
           </ul>
@@ -417,6 +481,14 @@ export default function MyProfile() {
       </div>
     </section>
   );
+}
+
+const BUILD_CARDS = { p5r: BuildCard, p3r: P3BuildCard, p4g: P4BuildCard, p4r: P4RBuildCard, p5s: P5SBuildCard, p5: P5OBuildCard };
+
+/** Tarjeta de build con el nombre de su juego: acá se mezclan las de todos. */
+function ProfileBuildCard({ build }: { build: Build }) {
+  const Card = BUILD_CARDS[build.game ?? 'p5r'];
+  return <Card build={build} tag={getGame(build.game ?? 'p5r')?.shortName} />;
 }
 
 function UsernameForm({ current, onSaved }: { current: string; onSaved: () => Promise<void> }) {

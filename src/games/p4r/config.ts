@@ -1,5 +1,12 @@
 import type { GameInfo } from '../../core/types';
+import { PREVIEW_P4R } from '../../core/preview';
 import { bilingual } from '../../i18n';
+
+/**
+ * Secciones ya comprobadas con los datos de Revival, por su `path` ('calculadora', 'vinculos', 'clases', 'builds').
+ * Las que no están acá salen «En preparación» en la portada. Con todas, vuelve la portada completa.
+ */
+export const P4R_READY: string[] = [];
 
 export const p4rGame: GameInfo = {
   id: 'p4r',
@@ -34,6 +41,9 @@ export const p4rGame: GameInfo = {
     },
   ],
 };
+
+for (const t of p4rGame.tools) t.ready = PREVIEW_P4R || P4R_READY.includes(t.path);
+p4rGame.soon = p4rGame.tools.some((t) => !t.ready);
 
 const TOOLS_EN: Record<string, { title: string; description: string }> = {
   calculator: { title: 'Persona Calculator', description: "Revival's Personas with their official artwork, profiles, two-Persona fusion, reverse search and special fusions." },
