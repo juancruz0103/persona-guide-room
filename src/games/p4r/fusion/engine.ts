@@ -12,7 +12,7 @@ export interface FusionData {
 }
 
 export interface FusionOptions {
-  /** P4R no tiene Personas DLC en la tabla de fusión; se deja por compatibilidad. */
+  /** Contar las Personas DLC. Por defecto sí; con false no aparecen ni como resultado ni como ingrediente. */
   includeDlc?: boolean;
 }
 
@@ -62,8 +62,8 @@ export class FusionEngine {
     }
   }
 
-  isIncluded(_p: Persona): boolean {
-    return true;
+  isIncluded(p: Persona): boolean {
+    return !(p.flags.dlc && this.options.includeDlc === false);
   }
 
   getById(id: string): Persona | undefined {

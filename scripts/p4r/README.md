@@ -18,9 +18,10 @@ Mientras tanto usa los datos de Golden como provisorios.
    Cuando aparezca la carpeta de Revival en `src/app/`:
    ```
    git clone --depth 1 https://github.com/aqiu384/megaten-fusion-tool /tmp/aqiu
-   node scripts/import-p4r/import.mjs /tmp/aqiu/src/app/<carpeta>/data $(git -C /tmp/aqiu rev-parse HEAD)
+   node scripts/import-p4r/import.mjs /tmp/aqiu/src/app/<carpeta>/data $(git -C /tmp/aqiu rev-parse HEAD) --probar
    ```
-   Revisar que el formato sea igual al de Golden (`p4/data`); si se parece más al de P3 Reload, adaptar desde `scripts/import-p3r`.
+   Con `--probar` solo muestra el resultado; si está bien, repetir sin eso para escribir los archivos.
+   Entiende el formato de Golden y el de P3 Reload. Si aparece algo que no conoce, avisa y no escribe nada.
    Correr los tests del motor (`src/games/p4r/fusion/engine.test.ts`) y probar 3 o 4 fusiones en el juego.
 
 2. **Nombres oficiales en español, descripciones e imágenes (FModel).** Mismo proceso que P3 Reload (`scripts/p3r-extract`):

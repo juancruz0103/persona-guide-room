@@ -21,7 +21,7 @@ export interface PersonaSkill {
   note?: string;
 }
 
-export type UnlockCondition = { type: 'link'; arcana: ArcanaId } | { type: 'story'; detail: string };
+export type UnlockCondition = { type: 'link'; arcana: ArcanaId } | { type: 'story'; detail: string } | { type: 'dlc'; pack: string };
 
 export interface Persona {
   id: string;
@@ -34,7 +34,7 @@ export interface Persona {
   nameEs: string | null;
   arcana: ArcanaId;
   level: number;
-  flags: { special: boolean };
+  flags: { special: boolean; dlc?: boolean };
   specialRecipe: string[] | null;
   unlock: UnlockCondition | null;
   resistances: Record<ResistElement, Affinity>;

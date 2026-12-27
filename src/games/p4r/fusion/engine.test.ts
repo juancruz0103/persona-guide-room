@@ -1,13 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { getFusionEngine, P4R_PERSONAS } from '.';
+import { FusionEngine, type FusionData } from './engine';
+import fusionJson from '../data/generated/fusion.json';
+import meta from '../data/generated/meta.json';
 
 const engine = getFusionEngine();
 const byName = (n: string) => P4R_PERSONAS.find((p) => p.name === n)!;
 
 describe('P4R fusion engine', () => {
-  it('tiene las 226 Personas (205 + 21 de compañeros)', () => {
-    expect(P4R_PERSONAS).toHaveLength(226);
-    expect(P4R_PERSONAS.filter((p) => p.party)).toHaveLength(21);
+  it('tiene todas las Personas que contó el importador, sin ids repetidos', () => {
+    expect(P4R_PERSONAS.filter((p) => !p.party)).toHaveLength(meta.counts.personas);
+    expect(P4R_PERSONAS.filter((p) => p.party)).toHaveLength(meta.counts.party);
+    expect(meta.counts.personas).toBeGreaterThan(150);
+    expect(new Set(P4R_PERSONAS.map((p) => p.id)).size).toBe(P4R_PERSONAS.length);
+  });
+
+  it('puede dejar afuera las Personas DLC', () => {
+    const list = P4R_PERSONAS.map((p) => (p.name === 'Pixie' ? { ...p, flags: { ...p.flags, dlc: true } } : p));
+    const has = (includeDlc?: boolean) => new FusionEngine(list, fusionJson as unknown as FusionData, { includeDlc }).ingredients().some((p) => p.name === 'Pixie');
+    expect([has(), has(true), has(false)]).toEqual([true, true, false]);
   });
 
   it('usa los nombres oficiales del juego', () => {
