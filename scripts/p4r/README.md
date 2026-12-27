@@ -35,8 +35,10 @@ Mientras tanto usa los datos de Golden como provisorios.
 3. **Imágenes (las saca Juan).** Revival usa modelos 3D, así que las ilustraciones de Golden se reemplazan:
    - Personas y retratos de los vínculos: capturas del juego que pasa Juan, en pose normal.
    - Se recortan, se pasa el fondo a transparente y se guardan como WebP en `src/games/p4r/assets/personas`
-     y `src/games/p4r/assets/links` (mismo nombre que el id: `izanagi.webp`, `yosuke.webp`…).
-   - Después cambiar en `services/images.ts` y `data/linkImages.ts` la ruta `../../p4g/assets/` por `../assets/`.
+     y `src/games/p4r/assets/links` (mismo nombre que el id: `izanagi.webp`, `magician.webp` para Yosuke…).
+   - No hay que cambiar rutas: cada captura reemplaza sola a la imagen de Golden con el mismo nombre.
+   - Correr `python3 scripts/make-thumbs.py` para generar las miniaturas de las Personas.
+   - La ficha de cada Persona espeja la imagen (clase `p4g-art--flip`): revisar si con las capturas hace falta.
 
 4. **Vínculos y clases.** Empezar con los de Golden (ya están en `src/games/p4r/data`) y corregir con lo que cambió en Revival
    (guías de Game8, RPG Site, etc. y los textos exportados). Revisar el pronóstico y las skill cards: eran del Golden.
@@ -44,5 +46,5 @@ Mientras tanto usa los datos de Golden como provisorios.
 5. **Publicar.**
    - Sumar cada sección ya comprobada a `P4R_READY` (`src/games/p4r/config.ts`): pasa a «Disponible» y aparece en el menú.
      Con las cuatro vuelve la portada completa. Ahí se borran `src/core/preview.ts`, `ComingSoon` y `PreviewBanner`.
-   - Supabase: sumar `'p4r'` a `builds_game_check` (como se hizo con `'p5'`).
+   - Supabase: aplicar `supabase/migrations/20270218_builds_game_p4r.sql` antes de abrir las builds.
    - Actualizar `HOME_STATS.p4r` (el test avisa) y la imagen para redes (`public/og-saga.png`).
